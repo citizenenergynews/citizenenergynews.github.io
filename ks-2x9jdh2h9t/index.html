@@ -69,10 +69,11 @@ a.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--g
 <div id="grid"></div>
 
 <h2>3. 배치</h2>
-<p class="note">노란 선 = 건물(누르면 배치 구역으로 넣고 빼기), 빨간 선 = 필지. 모양이 다르면 <b>사각형 그리기</b>(지붕 네 모서리를 차례로 4번 누르면 끝 — 비스듬하거나 찌그러진 지붕도 그대로)나 <b>다각형 그리기</b>(처음 점을 다시 누르거나 두 번 눌러 끝). 점은 건물·필지 꼭짓점과 선에 저절로 붙고 길이(m)가 보입니다. 마우스 휠로 확대, 끌어서 이동, Backspace 되돌리기, Esc 취소.</p>
+<p class="note">노란 선 = 건물(누르면 배치 구역으로 넣고 빼기), 빨간 선 = 필지. 모양이 다르면 <b>사각형 그리기</b>(지붕 네 모서리를 차례로 4번 누르면 끝 — 비스듬하거나 찌그러진 지붕도 그대로)나 <b>다각형 그리기</b>(처음 점을 다시 누르거나 두 번 눌러 끝). 점은 건물·필지 꼭짓점과 선에 저절로 붙고 길이(m)가 보입니다. 마우스 휠로 확대, 끌어서 이동, Backspace 되돌리기, Esc 취소.<br>건물 테두리는 땅 위 바닥 모양이라, 비스듬히 찍힌 위성사진에서는 높은 건물 지붕이 옆으로 밀려 보입니다. 모듈이 지붕 밖에 떠 보이면 <b>구역 옮기기</b>로 구역을 끌어 사진 속 지붕에 맞추세요(장수는 그대로 다시 계산).</p>
 <div class="tools">
 <button id="b_rect">사각형 그리기(4번 클릭)</button><button id="b_poly">다각형 그리기</button><button id="b_undo" disabled>되돌리기</button><button id="b_end" disabled>그리기 끝</button><button id="b_cancel" disabled>취소</button>
 <button id="b_parcel">필지 전체를 구역으로</button><button id="b_clear">구역 모두 지우기</button>
+<br><button id="b_move">구역 옮기기(사진 지붕에 맞추기)</button><label style="font-size:13px;white-space:nowrap"><input type="checkbox" id="mvall" checked>모든 구역 같이</label><button id="b_mvreset" disabled>옮긴 것 되돌리기</button>
 <span id="defbox" style="font-size:13px"></span>
 <span style="flex:1"></span><button id="b_zin" title="크게">＋</button><button id="b_zout" title="작게">－</button><button id="b_zall">전체</button>
 </div>
@@ -379,7 +380,7 @@ function showDraw(){
  $('g_d').innerHTML=g;
  var n=drawing?drawing.length:0;$('b_undo').disabled=!n;$('b_end').disabled=!(dmode=='poly'&&n>=3);$('b_cancel').disabled=!drawing;
 }
-function startDraw(m){if(picking)setPick(false);drawing=[];dmode=m;hover=null;showDraw();
+function startDraw(m){if(picking)setPick(false);if(moving)setMove(false);drawing=[];dmode=m;hover=null;showDraw();
  say(m=='rect'?'지붕 네 모서리를 차례로 누르세요(4번 누르면 끝, 261127 사용자 "4번 클릭으로")':'꼭짓점을 차례로 누르세요. 처음 점(노란 점)을 다시 누르거나 두 번 누르면 끝납니다')}
 function addZone(ll,name){S.zones.push(newZone({ll:ll,name:name}));drawing=null;dmode='';hover=null;showDraw();say('');layout()}
 function endDraw(){
@@ -388,16 +389,39 @@ function endDraw(){
 function cancelDraw(){drawing=null;dmode='';hover=null;showDraw();say('')}
 function undo(){if(drawing&&drawing.length){drawing.pop();showDraw()}}
 var svgEl=$('map');
+// 261130 사용자 "거의 3분의 1이 공중에 떠 있어": 건물 테두리(브이월드 건물 자료)는 바닥 모양인데 위성사진은 비스듬히 찍혀
+// 높은 건물 지붕이 옆으로 밀려 보임 → 구역(과 모듈)을 끌거나 화살표 키로 옮겨 사진 속 지붕에 맞춤. z.ll0 = 처음 자리(되돌리기용)
+var moving=false,mv=null,mvLast=null,mvT=null;
+function setMove(on){if(on&&drawing)cancelDraw();if(on&&picking)setPick(false);moving=on;
+ var b=$('b_move');b.textContent=on?'옮기기 끝':'구역 옮기기(사진 지붕에 맞추기)';b.className=on?'main':'';$('map').style.cursor=on?'move':'';
+ say(on?'파란 구역을 끌어 사진 속 지붕에 맞추세요(화살표 키 0.25m, Shift+화살표 1m). '+($('mvall').checked?'모든 구역이 같이 움직입니다.':'누른 구역만 움직입니다.')+' 다 맞추면 [옮기기 끝]':'')}
+function zoneAt(ll){for(var i=S.zones.length-1;i>=0;i--)if(inPoly(ll,S.zones[i].ll))return i;return -1}
+function cp(P){return P.map(function(p){return p.slice()})}
+function mvList(i){return $('mvall').checked?S.zones.slice():(i>=0?[S.zones[i]]:(mvLast||[]))}
+// list 구역들을 원래 모양 orig에서 경위도 d·미터 dm만큼 옮김(모듈도 같이 — 놓은 뒤 다시 계산)
+function mvApply(st,d,dm){st.list.forEach(function(z,k){if(!z.ll0)z.ll0=cp(z.ll);
+ z.ll=st.orig[k].map(function(p){return [p[0]+d[0],p[1]+d[1]]});
+ z.mods=st.mods[k].map(function(m){return m.map(function(p){return [p[0]+dm[0],p[1]+dm[1]]})})});redraw()}
+function mvStart(list,ll){return {ll:ll,list:list,orig:list.map(function(z){return cp(z.ll)}),mods:list.map(function(z){return (z.mods||[]).map(cp)})}}
+function moved(){var m=0;S.zones.forEach(function(z){if(z.ll0){var a=me(z.ll0[0]),b=me(z.ll[0]);m=Math.max(m,Math.hypot(a[0]-b[0],a[1]-b[1]))}});return m}
+// all = 모든 구역을 같은 만큼 옮김 → 모듈도 그대로 옮겼으니 다시 깔지 않음(다시 깔면 계산 오차로 장수가 몇 장 바뀜). 한 구역만 옮기면 겹침이 달라져 다시 깖
+function afterMove(all){if(!all)S.zones.forEach(function(z){z.mods=null;z.altN=null});$('b_mvreset').disabled=!S.zones.some(function(z){return z.ll0});
+ var m=moved();afterMsg=m?'구역을 옮겼습니다(가장 많이 옮긴 거리 '+f(m,1)+'m)'+(all?' — 장수 그대로':' — 장수 다시 계산함'):'';layout()}
 svgEl.addEventListener('mousemove',function(ev){
+ if(mv){var q=svgXY(ev),ll=unpx(q[0],q[1]),a=me(mv.ll),b=me(ll);mv.moved=true;
+  mvApply(mv,[ll[0]-mv.ll[0],ll[1]-mv.ll[1]],[b[0]-a[0],b[1]-a[1]]);return}
  if(drag){var r=svgEl.getBoundingClientRect(),k=VB[2]/r.width,dx=(ev.clientX-drag.x)*k,dy=(ev.clientY-drag.y)*k;
   if(Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y)>4)drag.moved=true;
   if(drag.moved){setVB([drag.vb[0]-dx,drag.vb[1]-dy,VB[2],VB[3]]);return}}
  if(drawing){hover=snap(svgXY(ev));showDraw()}});
 svgEl.addEventListener('mouseleave',function(){hover=null;if(drawing)showDraw()});
-svgEl.addEventListener('mousedown',function(ev){if(ev.button===0)drag={x:ev.clientX,y:ev.clientY,vb:VB.slice(),moved:false}});
-window.addEventListener('mouseup',function(){setTimeout(function(){drag=null},0)});
+svgEl.addEventListener('mousedown',function(ev){if(ev.button!==0)return;
+ if(moving){var q=svgXY(ev),ll=unpx(q[0],q[1]),i=zoneAt(ll);if(i>=0){ev.preventDefault();mvLast=mvList(i);mv=mvStart(mvLast,ll);return}}   // 구역 밖을 누르면 지도 이동
+ drag={x:ev.clientX,y:ev.clientY,vb:VB.slice(),moved:false}});
+window.addEventListener('mouseup',function(){if(mv){var w=mv.moved,all=mv.list.length==S.zones.length;mv=null;if(w)afterMove(all)}setTimeout(function(){drag=null},0)});
 svgEl.addEventListener('click',function(ev){
  if(drag&&drag.moved)return;
+ if(moving)return;
  if(picking){var q0=svgXY(ev),ll=unpx(q0[0],q0[1]);addLot({x:ll[0],y:ll[1]});return}
  if(drawing){
   var s=snap(svgXY(ev));
@@ -415,6 +439,14 @@ function zoom(s,cx,cy){var w=VB[2]*s,h=VB[3]*s;if(w<S.wh[0]/8||w>S.wh[0])s=1,w=V
  if(cx==null){cx=VB[0]+VB[2]/2;cy=VB[1]+VB[3]/2}
  setVB([cx-(cx-VB[0])*s,cy-(cy-VB[1])*s,w,h]);if(drawing)showDraw()}
 svgEl.addEventListener('wheel',function(ev){ev.preventDefault();var q=svgXY(ev);zoom(ev.deltaY<0?0.8:1.25,q[0],q[1])},{passive:false});
+document.addEventListener('keydown',function(ev){   // 옮기기 중 화살표 = 0.25m(Shift 1m)
+ if(!moving||ev.target.tagName=='INPUT')return;var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[ev.key];
+ if(ev.key=='Escape'){setMove(false);return}if(!k)return;ev.preventDefault();
+ var list=mvList(-1);if(!list.length)return;var s=ev.shiftKey?1:0.25,dm=[k[0]*s,k[1]*s],c=unme([0,0]),e=unme(dm);
+ mvApply(mvStart(list,c),[e[0]-c[0],e[1]-c[1]],dm);var all=list.length==S.zones.length;clearTimeout(mvT);mvT=setTimeout(function(){afterMove(all)},500)});
+$('b_move').onclick=function(){setMove(!moving)};
+$('mvall').onchange=function(){if(moving)setMove(true)};
+$('b_mvreset').onclick=function(){S.zones.forEach(function(z){if(z.ll0){z.ll=z.ll0;delete z.ll0}});afterMove(false)};
 document.addEventListener('keydown',function(ev){
  if(!drawing||ev.target.tagName=='INPUT')return;
  if(ev.key=='Escape')cancelDraw();else if(ev.key=='Enter')endDraw();else if(ev.key=='Backspace'||(ev.key=='z'&&ev.ctrlKey)){ev.preventDefault();undo()}});
