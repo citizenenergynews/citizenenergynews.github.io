@@ -81,7 +81,7 @@ a.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--g
 <p style="margin:10px 0"><button class="main" id="b_pdf" disabled>배치도 내려받기(PDF)</button> <a class="btn hide" id="a_eco" href="#">이 용량으로 경제성 보기</a></p>
 </div>
 
-<p class="foot">모듈 650W(1,134×2,382mm), 가장자리 이격 0.5m, 모듈 사이 30mm. 기본 = 세로 3단 5°(회사 1차 가배치), 구역마다 놓기(세로·가로)·각도(0~30°)·단수(1~5단)를 고를 수 있음(넓은 지붕 예: 가로 1단 10°), 줄 간격은 동짓날 그림자와 점검 통로 0.9m 중 긴 쪽(회사 가배치 기준).<br>
+<p class="foot">모듈 650W(1,134×2,382mm), 가장자리 이격 0.5m, 모듈 사이 30mm. 기본 = 회사 사람 1차 가배치처럼 <b>줄 사이 없는 한 판 5°</b>, 놓기는 <b>자동</b>(세로·가로 둘 다 깔아 보고 많은 쪽 — 폭 좁은 건물은 가로가 됨), 모듈은 건물 방향대로 돌림. 구역마다 놓기(자동·세로·가로)·각도(0~30°)·단수(한 판·1~5단)를 고를 수 있음. 단수를 고르면 줄 간격은 동짓날 그림자와 점검 통로 0.9m 중 긴 쪽이고, 합계 밑에 실시설계안(세로 3단 5°) 장수를 참고로 같이 보여 줍니다.<br>
 자료: 국토교통부 브이월드(주소·필지·건물·토지특성·토지이용계획·위성영상), 한국전력 전력데이터 개방포털(분산전원 연계정보, 멈추면 한전ON 배전선로 여유용량을 보고 직접 넣음). 한전 자료는 동·리 단위라 실제 연결 선로는 한전 협의로 확정합니다.<br>
 내려받는 배치도에도 위성영상을 깔아 줍니다. 필지가 여러 개면 위 '필지 추가'로 넣으세요(한전 계통은 처음 주소 기준).</p>
 </div>
@@ -90,10 +90,13 @@ var VK='CC5BA97B-3F14-4428-AE22-2403DD53DCC0', VD='localhost';   // 브이월드
 var KK='xTCWgJJ8ydg18V1YWdE61Q35Tvgpswx3bOeCKA4T';   // 한전 전력데이터 개방포털 키(261127 사용자 "pc에 있는거 홈페이지에 넣어")
 var DW={"L":[[88725,5952,87248,8214],[87248,8214,85720,5952],[85720,5952,88725,5952],[88725,8461,87248,10723],[87248,10723,85720,8461],[85720,8461,88725,8461],[88725,10971,87248,13233],[87248,13233,85720,10971],[85720,10971,88725,10971],[88725,13480,87248,15742],[87248,15742,85720,13480],[85720,13480,88725,13480],[248828,3442,248828,15989],[206587,8461,206587,15989],[170069,3442,170069,15989],[206587,3442,206587,8461],[158229,3442,158229,8461],[138370,3442,138370,15989],[131829,3442,131829,15989],[100091,3442,100091,15989],[90109,3442,90109,15989],[84601,3442,84601,15989],[84601,13480,138370,13480],[84601,10971,138370,10971],[84601,5952,138370,5952],[3442,15989,269179,15989],[84601,8461,269179,8461],[3442,3442,269179,3442],[269179,3442,269179,189052],[0,192799,272641,192799],[272641,192799,272641,0],[272641,0,0,0],[0,0,0,192799],[3442,189052,269179,189052],[225376,15989,225376,8461],[230391,3442,230391,8461],[236188,15989,236188,8461],[270261,48981,272641,48981],[270261,144171,272641,144171],[227028,189943,227028,192799],[181337,189943,181337,192799],[89954,189943,89954,192799],[44263,189943,44263,192799],[227028,0,227028,2380],[181337,0,181337,2380],[89954,0,89954,2380],[44263,0,44263,2380],[135288,191794,135288,192746],[136002,192746,136002,191794],[0,48981,2380,48981],[0,144171,2380,144171],[44263,192799,44263,190419],[144080,940,144080,50],[144748,50,144748,940],[88725,5952,85720,5952],[3442,189052,3442,15989],[46038,15989,84601,15989],[3442,15989,3442,3442],[35405,3442,35405,15989]],"T":[["일련번호",249969,6380,1514],["도면번호",249969,13885,1514],["검토",207277,6196,1514],["도 면 명",171339,13700,1514],["작성",171264,6196,1514],["축  척",159240,6196,1514],["시 설 명",139235,13700,1514],["일  자",139235,6196,1514],["작성",133377,4207,1325],["일  자",92419,4207,1325],["내    용",111653,4207,1325],["번호",85490,4207,1325],["재질",207322,13700,1514],["수량",226163,13700,1514],["승인",231606,6196,1514],["색상",236976,13700,1514],["A",270674,25443,1428],["B",270674,72045,1428],["C",270674,119640,1428],["D",270674,167235,1428],["2",67918,190924,1428],["3",112182,190924,1428],["4",159777,190924,1428],["5",206896,190924,1428],["6",251159,190924,1428],["1",23655,505,1428],["2",67918,505,1428],["3",112182,505,1428],["4",159777,505,1428],["5",206896,505,1428],["6",251159,505,1428],["A",413,25443,1428],["B",413,72045,1428],["C",413,119640,1428],["D",413,167235,1428],["NONE",162625,3774,1168],["1",23655,190926,1428]],"H":[[[271451,95863],[271451,96219],[272403,96219],[272403,96933],[271451,96933],[271451,97290],[270261,96576]],[[134931,191794],[135288,191794],[135288,192746],[136002,192746],[136002,191794],[136359,191794],[135645,190604]],[[1190,95863],[1190,96219],[238,96219],[238,96933],[1190,96933],[1190,97290],[2380,96576]],[[143746,940],[144080,940],[144080,50],[144748,50],[144748,940],[145082,940],[144414,2053]]],"ext":[0,0,272641,192799]};  // 회사 도곽(캐드배치\도구\도곽_견본.dxf 블록, mm)
 var MW=1.134,ML=2.382,WATT=650,GAP=0.03,SB=0.5,WALK=0.9,D2R=Math.PI/180;
-// 구역마다 놓기(세로/가로)·각도·단수를 고름. 기본 = 평지붕 회사 1차 세로 3단 5°(10/21 사용자 결정)
-var LAYS={v:'세로',h:'가로'},DEGS=[0,5,10,15,20,25,30],TIERS=[1,2,3,4,5];
-var DEF={lay:'v',deg:5,tiers:3};
-function zdesc(z){return LAYS[z.lay]+' '+z.tiers+'단 '+z.deg+'°'}
+// 구역마다 놓기(자동/세로/가로)·각도·단수를 고름.
+// 261130 사용자 "사람 그리는 방식 반영": 회사 사람 1차 가배치(환일중고 524장·문산수억고·안청중 등)는 줄 사이 없는 '한 판'을 지붕 깊이만큼 깔고,
+// 폭 좁은 건물은 가로로 3~4장 폭 → 기본 = 자동(세로·가로 둘 다 해 보고 많은 쪽) + 한 판 5°. 옛 기본 세로 3단 5°(10/21)는 '실시설계안'으로 합계 밑에 같이 보임.
+// 단수 0 = 한 판(줄 간격 없음, 줄 사이 30mm만). 옛 판 도구\이전\ks-2x9jdh2h9t_index_261130_사람식전.html
+var LAYS={a:'자동',v:'세로',h:'가로'},DEGS=[0,5,10,15,20,25,30],TIERS=[0,1,2,3,4,5];
+var DEF={lay:'a',deg:5,tiers:0},ALT={lay:'v',deg:5,tiers:3};   // ALT = 실시설계안(줄 간격)
+function zdesc(z){var l=z.lay=='a'?'자동('+LAYS[z.ul||'v']+')':LAYS[z.lay];return l+' '+(z.tiers?z.tiers+'단':'한 판')+' '+z.deg+'°'}
 function newZone(o){o.lay=DEF.lay;o.deg=DEF.deg;o.tiers=DEF.tiers;return o}
 function $(i){return document.getElementById(i)}
 function f(n,d){return Number(n).toLocaleString('ko-KR',{maximumFractionDigits:d||0})}
@@ -194,11 +197,16 @@ async function loadArea(){
 // 한 번 넣은 건물은 S.seen에 적어 두어, 사용자가 뺀 건물을 필지 추가 때 다시 넣지 않음. 끄려면 칸 체크 해제(이 함수와 auto60 칸을 지우면 기능 전체가 빠짐)
 function autoZones(){
  if(!$('auto60')||!$('auto60').checked)return;S.seen=S.seen||{};var P=parcels(),n=0;
- S.bldgs.forEach(function(b,i){var key=b.ll[0].join(',');if(S.seen[key])return;
-  var xs=b.ll.map(function(p){return p[0]}),ys=b.ll.map(function(p){return p[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),tot=0,hit=0;
-  for(var a=0;a<12;a++)for(var c=0;c<12;c++){var q=[x0+(x1-x0)*(a+.5)/12,y0+(y1-y0)*(c+.5)/12];if(!inPoly(q,b.ll))continue;tot++;if(P.some(function(L){return inPoly(q,L)}))hit++}
-  if(!tot||hit/tot<0.6)return;
+ // 넓이 a 다각형 A 안의 점 중 판정 f에 드는 비율(12×12 표본)
+ var share=function(A,f){var xs=A.map(function(p){return p[0]}),ys=A.map(function(p){return p[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),tot=0,hit=0;
+  for(var a=0;a<12;a++)for(var c=0;c<12;c++){var q=[x0+(x1-x0)*(a+.5)/12,y0+(y1-y0)*(c+.5)/12];if(!inPoly(q,A))continue;tot++;if(f(q))hit++}return tot?hit/tot:-1};
+ // 큰 건물부터 — 건물정보에 같은 지붕이 여러 번 든 경우(환일중고 7=8번 100%, 2번은 10번 안 91%)가 있어 두 번 세지 않게(261130)
+ var ord=S.bldgs.map(function(b,i){return i}).sort(function(a,b){return area(S.bldgs[b].ll)-area(S.bldgs[a].ll)});   // 경위도 그대로 — 크기 순서만 보면 됨(이때는 지도 기준점 C0가 아직 없음)
+ ord.forEach(function(i){var b=S.bldgs[i],key=b.ll[0].join(',');if(S.seen[key])return;
+  var s=share(b.ll,function(q){return P.some(function(L){return inPoly(q,L)})});
+  if(s<0.6)return;
   S.seen[key]=1;if(S.zones.some(function(z){return z.b===i}))return;
+  if(share(b.ll,function(q){return S.zones.some(function(z){return inPoly(q,z.ll)})})>=0.5)return;   // 이미 넣은 구역과 절반 넘게 겹치면 건너뜀
   S.zones.push(newZone({auto:1,ll:b.ll,b:i,bk:key,name:(b.name+' '+b.dong).trim()||('자동 건물 '+(i+1))}));n++});
  return n}
 async function run(){
@@ -429,33 +437,51 @@ function fits(x,y,w,d,P){
  for(i=0;i<P.length;i++){var v=P[i];if(v[0]>x-SB&&v[0]<x+w+SB&&v[1]>y-SB&&v[1]<y+d+SB)return false}
  return true}
 function rot(p,a,c){var s=Math.sin(a),k=Math.cos(a),x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*k-y*s,c[1]+x*s+y*k]}
-function spec(z){
- var alt=(90-S.lat-23.45)*D2R,t=z.deg*D2R,tiers=z.tiers,w=z.lay=='h'?ML:MW,u=z.lay=='h'?MW:ML;
+function spec(z){   // z = {lay:'v'|'h', deg, tiers(0=한 판)}
+ var alt=(90-S.lat-23.45)*D2R,t=z.deg*D2R,one=!z.tiers,tiers=one?1:z.tiers,w=z.lay=='h'?ML:MW,u=z.lay=='h'?MW:ML;
  var L=tiers*u+(tiers-1)*GAP,dep=L*Math.cos(t),h=L*Math.sin(t);
- var pitch=Math.ceil((dep+Math.max(h/Math.tan(alt),WALK))*10)/10;
- return {w:w,dep:dep,tiers:tiers,pitch:pitch,md:(dep-(tiers-1)*GAP)/tiers}}
+ var pitch=one?dep+GAP:Math.ceil((dep+Math.max(h/Math.tan(alt),WALK))*10)/10;   // 한 판은 그림자·통로 없이 줄 사이 30mm만
+ return {w:w,dep:dep,tiers:tiers,pitch:pitch,md:(dep-(tiers-1)*GAP)/tiers,one:one}}
+// 자동이면 세로·가로 둘 다 깔아 보고 많은 쪽(같으면 세로). z.ul = 실제로 쓴 놓기
+// 먼저 넣은 구역 자리는 비움(261130 사용자 "클릭시 중복 설치 됨" — 겹친 건물·점선 건물을 넣으면 같은 지붕에 두 번 깔렸음)
+function prevPolys(z){var r=[];for(var i=0;i<S.zones.length&&S.zones[i]!==z;i++)r.push(S.zones[i].ll.map(me));return r}
 function fill(z){
+ var oth=prevPolys(z);
+ if(z.lay!='a'){z.ul=z.lay;return fillAs(z,z,z,oth)}
+ var v=fillAs(z,{lay:'v',deg:z.deg,tiers:z.tiers},{},oth),h=fillAs(z,{lay:'h',deg:z.deg,tiers:z.tiers},{},oth),r=h.n>v.n?h:v;
+ z.ul=h.n>v.n?'h':'v';z.mods=r.mods;z.n=r.n;z.pitch=r.pitch;z.area=r.area}
+// 실시설계안(ALT) 장수 — 합계 밑 참고 줄용
+function fillAlt(z){if(z.altN==null)z.altN=fillAs(z,ALT,{}).n;return z.altN}
+function fillAs(z,o,out,oth){
  var P=z.ll.map(me),best=null,ang=0,sc=-1;
  for(var i=0,j=P.length-1;i<P.length;j=i++){var dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],a=Math.atan2(dy,dx);
   if(a>Math.PI/2)a-=Math.PI;if(a<=-Math.PI/2)a+=Math.PI;
   var l=Math.sqrt(dx*dx+dy*dy),s=Math.abs(a)<=Math.PI/4?l*Math.cos(a)*Math.cos(a):l*0.01;if(s>sc){sc=s;ang=a}}
  var cx=0,cy=0;P.forEach(function(p){cx+=p[0];cy+=p[1]});var c=[cx/P.length,cy/P.length];
- var L=P.map(function(p){return rot(p,-ang,c)}),sp=spec(z),step=sp.w+GAP;
+ var L=P.map(function(p){return rot(p,-ang,c)}),sp=spec(o),step=sp.w+GAP;
  var X0=Math.min.apply(0,L.map(function(p){return p[0]})),X1=Math.max.apply(0,L.map(function(p){return p[0]})),
      Y0=Math.min.apply(0,L.map(function(p){return p[1]})),Y1=Math.max.apply(0,L.map(function(p){return p[1]}));
+ var Q=(oth||[]).map(function(R){return R.map(function(p){return rot(p,-ang,c)})});
+ function free(x,y,w,d){   // 먼저 넣은 구역과 겹치면 false (모서리·변 가운데·한가운데 9점 + 그 구역 꼭짓점)
+  for(var q=0;q<Q.length;q++){var R=Q[q];
+   for(var a=0;a<=2;a++)for(var b=0;b<=2;b++)if(inPoly([x+w*a/2,y+d*b/2],R))return false;
+   for(var k=0;k<R.length;k++){var v=R[k];if(v[0]>x&&v[0]<x+w&&v[1]>y&&v[1]<y+d)return false}}
+  return true}
  for(var ox=0;ox<step;ox+=0.1)for(var oy=0;oy<Math.min(sp.pitch,3);oy+=0.25){
   var got=[];
-  for(var y=Y0+oy;y+sp.dep<=Y1;y+=sp.pitch)for(var x=X0+ox;x+sp.w<=X1;x+=step)if(fits(x,y,sp.w,sp.dep,L))got.push([x,y]);
+  for(var y=Y0+oy;y+sp.dep<=Y1;y+=sp.pitch)for(var x=X0+ox;x+sp.w<=X1;x+=step)if(fits(x,y,sp.w,sp.dep,L)&&free(x,y,sp.w,sp.dep))got.push([x,y]);
   if(!best||got.length>best.length)best=got}
  var mods=[];
  best.forEach(function(t){for(var k=0;k<sp.tiers;k++){var y=t[1]+k*(sp.md+GAP);
   mods.push([[t[0],y],[t[0]+sp.w,y],[t[0]+sp.w,y+sp.md],[t[0],y+sp.md]].map(function(p){return rot(p,ang,c)}))}});
- z.mods=mods;z.n=mods.length;z.pitch=sp.pitch;z.area=area(P)}
+ out.mods=mods;out.n=mods.length;out.pitch=sp.one?0:sp.pitch;out.area=area(P);return out}
 function area(P){var s=0;for(var i=0,j=P.length-1;i<P.length;j=i++)s+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);return Math.abs(s/2)}
 function total(){var n=0;S.zones.forEach(function(z){n+=z.n||0});return {n:n,kw:n*WATT/1000}}
 function layout(){
  say(S.zones.length?'배치 계산 중…':'');
- setTimeout(function(){S.zones.forEach(function(z){if(!z.mods)fill(z)});redraw();say(afterMsg);afterMsg=''},20)}
+ // 앞 구역 목록이 바뀌면(넣기·빼기) 뒤 구역도 다시 깖
+ setTimeout(function(){var key='';S.zones.forEach(function(z){if(z.uid==null)z.uid=++ZID;if(z.pk!==key)z.mods=null;z.pk=key;if(!z.mods)fill(z);key+=z.uid+','});redraw();say(afterMsg);afterMsg=''},20)}
+var ZID=0;
 var afterMsg='';   // 배치 다시 계산이 끝난 뒤 보여 줄 말
 function redraw(){
  var gz='',gm='';
@@ -470,12 +496,15 @@ function redraw(){
  S.zones.forEach(function(z,i){
   h+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(z.name)+'</td><td>'+sel(i,'lay',z.lay)+'</td><td>'+sel(i,'deg',z.deg)+'</td><td>'+sel(i,'tiers',z.tiers)+'</td><td class="n">'+(z.pitch?z.pitch.toFixed(1):'-')+'</td><td class="n">'+f(z.area||0)+'</td><td class="n">'+f(z.n||0)+'</td><td class="n">'+f((z.n||0)*WATT/1000,2)+'</td><td class="c"><button data-del="'+i+'">빼기</button></td></tr>'});
  h+='<tr class="sum"><td colspan="7">합계</td><td class="n">'+f(t.n)+'</td><td class="n">'+f(t.kw,2)+'</td><td></td></tr>';
+ // 사람식 1차(한 판)와 실시설계안(세로 3단 5°, 줄 간격)을 같이 보임(노하우 11/18 ⑤)
+ if(S.zones.length){var an=0;S.zones.forEach(function(z){an+=fillAlt(z)});
+  h+='<tr><td colspan="7" style="color:#666">참고: 실시설계안(세로 3단 5°, 동짓날 그림자 줄 간격)</td><td class="n" style="color:#666">'+f(an)+'</td><td class="n" style="color:#666">'+f(an*WATT/1000,2)+'</td><td></td></tr>'}
  $('t_zone').innerHTML=S.zones.length?h:'';
  $('b_pdf').disabled=!t.n;
  var e=$('a_eco');if(t.n){e.className='btn';e.href='../ks-7u5ejz6mw3/?kw='+t.kw.toFixed(2)}else e.className='btn hide';
  showGrid();
 }
-function opts(k){return k=='lay'?Object.keys(LAYS).map(function(v){return [v,LAYS[v]]}):(k=='deg'?DEGS:TIERS).map(function(v){return [v,v+(k=='deg'?'°':'단')]})}
+function opts(k){return k=='lay'?Object.keys(LAYS).map(function(v){return [v,LAYS[v]]}):(k=='deg'?DEGS:TIERS).map(function(v){return [v,k=='deg'?v+'°':(v?v+'단':'한 판')]})}
 function sel(i,k,cur){return '<select data-i="'+i+'" data-k="'+k+'">'+opts(k).map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])==String(cur)?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'}
 function rd(k,v){return k=='lay'?v:+v}
 $('t_zone').addEventListener('change',function(ev){var i=ev.target.getAttribute('data-i'),k=ev.target.getAttribute('data-k');if(i!=null&&k){S.zones[i][k]=rd(k,ev.target.value);S.zones[i].mods=null;layout()}});
