@@ -126,6 +126,9 @@ html[data-l=ZH] .ml-zh,html[data-l=EN] .ml-en{display:block}
 }
 
 /* GitHub Pages 추가 */
+/* 261201 h1 중복 없애기: 제호가 div일 때도 h1과 같은 모양 */
+.mast .mast-name{font-family:var(--serif);font-weight:900;font-size:clamp(34px,6vw,58px);letter-spacing:-1px;margin:0;line-height:1.1}
+html[lang=ja] .mast .mast-name{font-family:'Noto Serif JP',var(--serif)}
 /* 261127 사용자 "표 위주로": 본문 표 */
 .tbl{overflow-x:auto;margin:1em 0}.tbl table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.5}
 .tbl th,.tbl td{border:1px solid #d5d9d6;padding:6px 9px;text-align:left;vertical-align:top}.tbl th{background:#eef4ef;font-weight:600}
