@@ -131,14 +131,16 @@ html[data-l=ZH] .ml-zh,html[data-l=EN] .ml-en{display:block}
 html[lang=ja] .mast .mast-name{font-family:'Noto Serif JP',var(--serif)}
 /* 261127 사용자 "표 위주로": 본문 표 */
 /* 261203 사용자 "표 이쁘게": 초록 머리줄·줄무늬·숫자 오른쪽·증감 색·합계 줄 */
-.tbl{overflow-x:auto;margin:1.4em 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #d9e3db}
+.tbl{overflow-x:auto;margin:1.4em 0}
 .tbl table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.5}
-.tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid #e6ece7}
-.tbl th{background:#1f6b45;color:#fff;font-weight:600;white-space:nowrap;border-bottom:0}
-.tbl tbody tr:nth-child(even){background:#f6faf7}.tbl tbody tr:hover{background:#eaf4ed}
+.tbl th,.tbl td{padding:7px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid #eee}
+.tbl thead th{font-size:.88em;color:#777;font-weight:500;white-space:nowrap;border-bottom:1px solid #111}
+.tbl tbody th{font-weight:600;color:#555;white-space:nowrap}
 .tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tbl .c{text-align:center}.tbl .nw{white-space:nowrap}
-.tbl td.up{color:#1a5fb4;font-weight:600}.tbl td.down{color:#c0392b;font-weight:600}
-.tbl tr.sum td{background:#e8f1ea;font-weight:700;border-top:2px solid #1f6b45;border-bottom:0}
+.tbl .bar{display:flex;align-items:center;gap:8px;min-width:150px}
+.tbl .bar i{display:block;height:12px;flex:none}.tbl .bar .p{background:#1f6b45}.tbl .bar .m{background:#d9534f}
+.tbl .bar span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.sum td{font-weight:700;border-bottom:0}
 /* 261117 사용자: 제호 앞 동그란 로고 */
 .mast>a{display:inline-flex;align-items:center;gap:14px}
 .mast-logo{width:clamp(40px,7vw,64px);height:auto;flex:none}
