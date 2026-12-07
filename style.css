@@ -287,6 +287,9 @@ main img{filter:brightness(1.08) saturate(1.12) contrast(1.02)}
 .foot .legal{margin:4px 0 8px;line-height:1.6;word-break:keep-all}
 .prep{padding:80px 0;text-align:center;font-size:17px;line-height:1.8;color:var(--ink2,#444)}
 /* 261110 대조표 반영 */
+.story-body .fig-right{float:right;width:38%;margin:4px 0 12px 18px}.story-body .fig-right img{width:100%;height:auto}
+.story-body h2{clear:both}
+@media(max-width:600px){.story-body .fig-right{float:none;width:100%;margin:0 0 16px}}
 .story-body .interest{border:1px solid var(--accent);background:var(--soft);padding:10px 14px;margin:0 0 20px;font-size:15px}
 .story-body .interest b{color:var(--accent);margin-right:6px}
 .story-body .fix{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
