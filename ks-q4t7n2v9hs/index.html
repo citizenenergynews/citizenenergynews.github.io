@@ -86,8 +86,8 @@ ol.steps b{color:var(--g)}
 <h2>3. 진행 순서</h2>
 <ol class="steps">
  <li><b>무료 상담</b> — 이 화면의 결과로 어느 방법이 맞는지 같이 정합니다.</li>
- <li><b>현장 확인·배치도</b> — 지붕 상태·구조를 보고 정확한 배치도와 수익표를 드립니다(무료).</li>
  <li><b>한전 연결 확인</b> — 동네 전선에 전기를 보낼 여유가 있는지 한전에 확인합니다.</li>
+ <li><b>현장 확인·배치도</b> — 지붕 상태·구조를 보고 정확한 배치도와 수익표를 드립니다(무료).</li>
  <li><b>계약</b> — 직접 설치면 공사 계약, 빌려주기면 임대 계약을 맺습니다.</li>
  <li><b>허가</b> — 발전사업 허가와 필요한 인허가를 대신 받아 드립니다.</li>
  <li><b>공사</b> — 구조물·태양광 판·전기 공사를 합니다.</li>
@@ -96,8 +96,7 @@ ol.steps b{color:var(--g)}
 
 <div class="cta">
  <p><b id="cta_t">이 주소로 자세한 검토를 받아 보세요.</b><br>현장 확인과 배치도·수익표는 무료입니다.</p>
- <a id="a_call" href="#">전화 상담</a>
- <button id="b_copy">결과 복사해서 보내기</button>
+ <a id="a_form" href="#" target="_blank" rel="noopener">상담 신청</a>
 </div>
 
 <div class="warn">이 숫자는 <b>예상치</b>입니다. 위성사진의 건물 바닥 모양으로 잰 것이라 실제 지붕(기울기·옥상 설비·구조)과 다를 수 있고, 전기 판매 단가는 시장에 따라 오르내립니다. 한전 연결 여유는 상담 때 확인합니다.</div>
@@ -108,11 +107,11 @@ ol.steps b{color:var(--g)}
 <script>
 // ── 바꿀 값(가정) ────────────────────────────────────────────
 // 출처: 국민솔라 공공개발 수익 배분 계산기 V13 261127(같은 사이트 ks-8gdva3seui의 var A)
-var A={smp:136.6,rec:49.6,hr:3.6,deg:0.005,unit:1750000,om:0.107276,years:20,cashUnit:25000};
+var A={smp:136.6,rec:49.6,hr:3.6,deg:0.005,unit:1300000,om:0.107276,years:20,price:170,leaseUnit:40000,leaseYears:5};   // 261207 사용자: 빌려주기 = kW당 연 4만 원, 5년치를 한 번에(옛 현금지급형 kW당 25,000원)
 var BASE='2026-11-27';                       // 가정값 기준일
-var TEL='';                                  // 상담 전화번호(정해지면 넣음, 예 '1644-0000') — 비어 있으면 버튼 숨김
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLScJWRzVkPKwFFx9cYsUn_ftUmuLbAUcJrhwZJ6vqUk-dJ2Bww/viewform',FORM_ADDR='entry.112494878';   // 상담 신청 구글폼(편집 https://docs.google.com/forms/d/1GAGqaqX4wtpIP0wuqO4P_xGc9WV2BgFsef9ALT9w3p8/edit)
 var VK='CC5BA97B-3F14-4428-AE22-2403DD53DCC0',VD='localhost';   // 브이월드(부지 검토 쪽 ks-2x9jdh2h9t와 같은 키)
-var MW=1.134,ML=2.382,WATT=650,GAP=0.03,SB=0.5,D2R=Math.PI/180;   // 모듈·이격(부지 검토 쪽과 같음)
+var MW=1.134,ML=2.382,WATT=650,GAP=0.03,SB=0.5,D2R=Math.PI/180,TIERS=2,TILT=23,WALK=0.9;   // 모듈·이격(부지 검토 쪽과 같음)
 // ─────────────────────────────────────────────────────────────
 function $(i){return document.getElementById(i)}
 function f(n,d){return Number(n).toLocaleString('ko-KR',{maximumFractionDigits:d||0})}
@@ -156,7 +155,7 @@ function area(P){var s=0;for(var i=0,j=P.length-1;i<P.length;j=i++)s+=(P[j][0]+P
 function share(A,fn){var xs=A.map(function(p){return p[0]}),ys=A.map(function(p){return p[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),tot=0,hit=0;
  for(var a=0;a<12;a++)for(var c=0;c<12;c++){var q=[x0+(x1-x0)*(a+.5)/12,y0+(y1-y0)*(c+.5)/12];if(!inPoly(q,A))continue;tot++;if(fn(q))hit++}return tot?hit/tot:-1}
 
-// ---- 배치(부지 검토 쪽 fillAs와 같은 방식: 한 판 5°, 세로·가로 중 많은 쪽, 가장자리 0.5m) ----
+// ---- 배치(261207 사용자: 기본 2단 23°, 세로·가로 중 많은 쪽, 가장자리 0.5m — 옛 한 판 5°는 도구\이전\ks-q4t7n2v9hs_index_261207_한판5도판.html) ----
 function dSeg(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));var x=a[0]+t*dx-p[0],y=a[1]+t*dy-p[1];return Math.sqrt(x*x+y*y)}
 function dPoly(p,P){var r=1e9;for(var i=0,j=P.length-1;i<P.length;j=i++)r=Math.min(r,dSeg(p,P[i],P[j]));return r}
 function fits(x,y,w,d,P){var c=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];
@@ -168,7 +167,9 @@ function fillAs(ll,lay,oth){
  for(var i=0,j=P.length-1;i<P.length;j=i++){var dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],a=Math.atan2(dy,dx);
   if(a>Math.PI/2)a-=Math.PI;if(a<=-Math.PI/2)a+=Math.PI;var l=Math.sqrt(dx*dx+dy*dy),s=Math.abs(a)<=Math.PI/4?l*Math.cos(a)*Math.cos(a):l*0.01;if(s>sc){sc=s;ang=a}}
  var cx=0,cy=0;P.forEach(function(p){cx+=p[0];cy+=p[1]});var c=[cx/P.length,cy/P.length];
- var L=P.map(function(p){return rot(p,-ang,c)}),w=lay=='h'?ML:MW,u=lay=='h'?MW:ML,dep=u*Math.cos(5*D2R),pitch=dep+GAP,step=w+GAP;
+ // 한 줄 = TIERS단(모듈 TIERS장 앞뒤로 이어 붙임)을 TILT°로 세움, 줄 간격 = 동짓날 정오 그림자·점검 통로 WALK 중 긴 쪽(부지 검토 쪽 spec()과 같은 식)
+ var L=P.map(function(p){return rot(p,-ang,c)}),w=lay=='h'?ML:MW,u=lay=='h'?MW:ML,t=TILT*D2R,alt=(90-ll[0][1]-23.45)*D2R,
+  len=TIERS*u+(TIERS-1)*GAP,dep=len*Math.cos(t),hh=len*Math.sin(t),pitch=Math.ceil((dep+Math.max(hh/Math.tan(alt),WALK))*10)/10,step=w+GAP,mu=u*Math.cos(t),mg=(u+GAP)*Math.cos(t);
  var X0=Math.min.apply(0,L.map(function(p){return p[0]})),X1=Math.max.apply(0,L.map(function(p){return p[0]})),Y0=Math.min.apply(0,L.map(function(p){return p[1]})),Y1=Math.max.apply(0,L.map(function(p){return p[1]}));
  var Q=oth.map(function(R){return R.map(function(p){return rot(p,-ang,c)})});
  function free(x,y){for(var q=0;q<Q.length;q++){var R=Q[q];for(var a=0;a<=2;a++)for(var b=0;b<=2;b++)if(inPoly([x+w*a/2,y+dep*b/2],R))return false}return true}
@@ -176,7 +177,9 @@ function fillAs(ll,lay,oth){
  for(var ox=0;ox<step;ox+=sx)for(var oy=0;oy<pitch;oy+=sy){var got=[];
   for(var y=Y0+oy;y+dep<=Y1;y+=pitch)for(var x=X0+ox;x+w<=X1;x+=step)if(fits(x,y,w,dep,L)&&free(x,y))got.push([x,y]);
   if(got.length>best.length)best=got}
- return best.map(function(t){return [[t[0],t[1]],[t[0]+w,t[1]],[t[0]+w,t[1]+dep],[t[0],t[1]+dep]].map(function(p){return rot(p,ang,c)})})}
+ var out=[];best.forEach(function(q){for(var k=0;k<TIERS;k++){var y=q[1]+k*mg;
+  out.push([[q[0],y],[q[0]+w,y],[q[0]+w,y+mu],[q[0],y+mu]].map(function(p){return rot(p,ang,c)}))}});
+ return out}
 function fill(ll,oth){var v=fillAs(ll,'v',oth),h=fillAs(ll,'h',oth);return h.length>v.length?h:v}
 
 // ---- 주소 → 땅·지붕 ----
@@ -230,13 +233,13 @@ $('map').addEventListener('click',function(ev){var t=ev.target;if(!t.classList||
  S.ground=false;say('다시 계산 중…');setTimeout(function(){calc();say(S.on.length?'':'지붕을 하나 이상 골라 주세요(노란 칸 누르기).')},20)});
 
 function money(){
- var kw=S.kw,price=A.smp+A.rec,gen1=kw*A.hr*365,rev1=gen1*price,cost=kw*A.unit,tot=0,net=0;
+ var kw=S.kw,price=A.price,gen1=kw*A.hr*365,rev1=gen1*price,cost=kw*A.unit,tot=0,net=0;
  for(var y=1;y<=A.years;y++){var r=kw*A.hr*365*(1-A.deg*(y-1))*price;tot+=r;net+=r*(1-A.om)}
  var net1=rev1*(1-A.om),pay=cost/(net1||1);
  $('c_kw').textContent=f(kw,1)+' kW';
  $('c_kws').textContent=(S.ground?'땅 '+f(S.area)+'㎡ 전체에 깔 때':'지붕 '+S.on.length+'곳 · 바닥 '+f(S.area)+'㎡')+' · 판 '+f(S.n)+'장';
  $('c_gen').textContent=f(gen1)+' kWh';
- $('c_rev').textContent=m(rev1);$('c_revs').textContent='kWh당 '+f(price,1)+'원(SMP '+A.smp+' + REC '+A.rec+')';
+ $('c_rev').textContent=m(rev1);$('c_revs').textContent='kWh당 '+f(price)+'원(예시)';
  $('t_own').innerHTML=kw?
   '<tr><th>설치비(예상)</th><td class="n">'+m(cost)+'</td></tr>'+
   '<tr><th>한 해 남는 돈(관리비 뺀 것)</th><td class="n"><b>'+m(net1)+'</b></td></tr>'+
@@ -245,17 +248,17 @@ function money(){
   '<tr><td colspan="2" style="font-size:12px;color:#666">관리비 = 판매 금액의 '+f(A.om*100,1)+'%. 대출을 쓰면 이자만큼 줄어듭니다. 세금 전 금액.</td></tr>':'<tr><td>지붕을 골라 주세요.</td></tr>';
  $('t_lease').innerHTML=kw?
   '<tr><th>설치비·관리비</th><td class="n">0원 (사업자 부담)</td></tr>'+
-  '<tr><th>한 번에 받는 돈(현금지급형)</th><td class="n"><b>'+m(kw*A.cashUnit)+'</b></td></tr>'+
-  '<tr><td colspan="2" style="font-size:12px;color:#666">kW당 '+f(A.cashUnit)+'원을 착공 10%·완공 50%·한전 연결 40%로 나눠 받습니다. 해마다 받는 임대료 방식은 상담 때 따로 안내합니다.</td></tr>':'';
+  '<tr><th>첫해 지급('+A.leaseYears+'년치 일시불)</th><td class="n"><b>'+m(kw*A.leaseUnit*A.leaseYears)+'</b></td></tr>'+
+  '<tr><th>'+(A.leaseYears+1)+'년차~'+A.years+'년차 (해마다)</th><td class="n">'+m(kw*A.leaseUnit)+'</td></tr>'+
+  '<tr><td colspan="2" style="font-size:12px;color:#666">임대료 kW당 한 해 '+f(A.leaseUnit)+'원, '+A.leaseYears+'년치를 한 번에 미리 받는 기준입니다. 세금 전 금액.</td></tr>':'';
  var t=(S.ground?'땅':'지붕')+' '+f(kw,1)+'kW · 한 해 판매 '+m(rev1);
  $('cta_t').textContent=S.addr+' — '+t;
- S.summary='[태양광 예상 수익]\n주소: '+S.addr+'\n용량: '+f(kw,1)+'kW (판 '+f(S.n)+'장)\n한 해 판매: '+m(rev1)+'\n직접 설치: 설치비 '+m(cost)+', 한 해 남는 돈 '+m(net1)+', 20년 '+m(net)+'\n빌려주기: 한 번에 '+m(kw*A.cashUnit)+'\n(예상치, '+BASE+' 기준)\n'+location.href.split('?')[0]+'?a='+encodeURIComponent($('addr').value.trim())}
+ S.summary='[태양광 예상 수익]\n주소: '+S.addr+'\n용량: '+f(kw,1)+'kW (판 '+f(S.n)+'장)\n한 해 판매: '+m(rev1)+'\n직접 설치: 설치비 '+m(cost)+', 한 해 남는 돈 '+m(net1)+', 20년 '+m(net)+'\n빌려주기: 첫해 '+m(kw*A.leaseUnit*A.leaseYears)+'('+A.leaseYears+'년치 일시불), '+(A.leaseYears+1)+'~'+A.years+'년차 해마다 '+m(kw*A.leaseUnit)+'\n(예상치, '+BASE+' 기준)\n'+location.href.split('?')[0]+'?a='+encodeURIComponent($('addr').value.trim())}
 
-$('b_copy').onclick=function(){if(!S.summary)return;var done=function(){say('결과를 복사했습니다. 카톡·문자에 붙여 보내 주세요.')};
- if(navigator.clipboard)navigator.clipboard.writeText(S.summary).then(done,function(){prompt('아래 글을 복사하세요',S.summary)});else prompt('아래 글을 복사하세요',S.summary)};
-if(TEL){$('a_call').href='tel:'+TEL.replace(/[^0-9]/g,'');$('a_call').textContent='전화 상담 '+TEL}else $('a_call').className='hide';
+// 261207 사용자: 전화 상담·결과 복사 빼고 '상담 신청' → 구글폼(gjho0505 계정, 이름·설치할 곳 주소·연락처). 주소 칸은 검토한 주소로 미리 채움
+$('a_form').onclick=function(){this.href=FORM+(S.addr?'?usp=pp_url&'+FORM_ADDR+'='+encodeURIComponent(S.addr):'')};
 $('go').onclick=run;$('addr').addEventListener('keydown',function(e){if(e.key=='Enter')run()});
-$('foot').textContent='계산 기준('+BASE+'): 전기 판매 단가 SMP '+A.smp+'원 + REC '+A.rec+'원/kWh, 하루 평균 발전 '+A.hr+'시간, 효율 해마다 '+(A.deg*100)+'% 줄어듦, 설치비 kW당 '+f(A.unit)+'원, 관리비 판매 금액의 '+f(A.om*100,1)+'%, 20년. 태양광 판 650W(1,134×2,382mm), 지붕 가장자리 0.5m 띄우고 5° 한 판으로 깐 기준. 지도·건물 자료: 국토교통부 브이월드. 입력한 주소는 저장하지 않습니다.';
+$('foot').textContent='계산 기준('+BASE+'): 전기 판매 단가 kWh당 '+f(A.price)+'원(예시, SMP+REC 합), 하루 평균 발전 '+A.hr+'시간, 효율 해마다 '+(A.deg*100)+'% 줄어듦, 설치비 kW당 '+f(A.unit)+'원, 관리비 판매 금액의 '+f(A.om*100,1)+'%, 20년. 태양광 판 650W(1,134×2,382mm), 지붕 가장자리 0.5m 띄우고 2단 23°로 세워, 줄 사이는 동짓날 그림자가 닿지 않게(점검 통로 0.9m 이상) 띄운 기준. 지도·건물 자료: 국토교통부 브이월드. 입력한 주소는 저장하지 않습니다.';
 (function(){var a=new URLSearchParams(location.search).get('a');if(a){$('addr').value=a;run()}})();
 </script>
 </body>
