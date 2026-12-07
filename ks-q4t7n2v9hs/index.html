@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>우리 지붕 태양광 수익</title>
+<style>
+:root{--g:#002060;--r:#c00000;--ok:#0a7d2c;--line:#c8d3e0;--head:#dce6f1;--in:#fafaac;--tx:#262626;--soft:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--tx);font-size:15px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;gap:14px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--g)}
+.logo{width:180px;max-width:40%;height:auto}
+.top h1{flex:1;margin:0;font-size:22px;color:var(--r);padding-left:10px;border-left:5px solid var(--r);line-height:1.25;word-break:keep-all}
+.lead{font-size:16px;margin:4px 0 14px}
+.q{display:flex;gap:8px}
+.q input{flex:1;min-width:0;font-size:17px;padding:11px 12px;border:2px solid var(--g);border-radius:10px;background:var(--in)}
+button{font-family:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--g);border-radius:10px;background:#fff;color:var(--g);font-weight:bold;cursor:pointer}
+button.main{background:var(--g);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.msg{margin:8px 0;font-size:14px;color:var(--g)}.msg.err{color:var(--r)}
+h2{font-size:18px;margin:26px 0 10px;color:var(--g);padding-left:8px;border-left:4px solid var(--r)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card .k{font-size:13px;color:#555}.card .v{font-size:24px;font-weight:bold;color:var(--g)}.card .s{font-size:12px;color:#666}
+.mapbox{border:1px solid var(--line);background:#222;border-radius:8px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.bd{fill:rgba(255,220,0,.10);stroke:#ffd800;stroke-width:1.5;cursor:pointer;vector-effect:non-scaling-stroke}
+.bd.on{fill:rgba(0,160,255,.18);stroke:#00a0ff}
+.pc{fill:none;stroke:#ff3030;stroke-width:2.5;pointer-events:none;vector-effect:non-scaling-stroke}
+.md{fill:rgba(20,60,200,.85);stroke:#cfe0ff;stroke-width:.4;pointer-events:none;vector-effect:non-scaling-stroke}
+.way{border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.way.best{border-color:var(--g)}
+.way h3{margin:0 0 6px;font-size:17px;color:var(--g)}
+.way .tag{display:inline-block;font-size:12px;background:var(--g);color:#fff;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 8px}th{background:var(--head);color:var(--g);text-align:left;width:42%}
+td.n{text-align:right;white-space:nowrap}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;text-align:center;line-height:30px;font-weight:bold}
+ol.steps b{color:var(--g)}
+.cta{background:var(--soft);border:2px solid var(--g);border-radius:12px;padding:16px;margin:18px 0;text-align:center}
+.cta p{margin:4px 0 12px}
+.cta a,.cta button{display:inline-block;margin:4px;padding:12px 18px;border-radius:10px;font-weight:bold;font-size:16px;text-decoration:none}
+.cta a{background:var(--g);color:#fff}
+.warn{font-size:13px;color:#555;background:#fff8e1;border-left:4px solid #e0a800;padding:8px 12px;margin:12px 0}
+.foot{color:#666;font-size:12px;margin:20px 0 30px;line-height:1.7}
+.hide{display:none}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.top{flex-wrap:wrap}.logo{width:150px;max-width:55%}.top h1{flex:0 0 100%;font-size:19px}.card .v{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<img class="logo" src="logo.png" alt="국민솔라(주)" width="200" height="55">
+<h1>우리 지붕·땅에 태양광을 올리면 얼마를 벌까?</h1>
+</div>
+<p class="lead">주소만 넣으면 위성사진으로 지붕 넓이를 재서 <b>들어갈 태양광 용량</b>과 <b>예상 수익</b>을 바로 보여 드립니다. 그다음 <b>어떻게 하면 되는지</b>까지 차례로 안내합니다.</p>
+<div class="q"><input id="addr" placeholder="예) 부산 사하구 하신중앙로 180" autocomplete="off"><button class="main" id="go">수익 보기</button></div>
+<div class="msg" id="msg"></div>
+
+<div id="res" class="hide">
+<h2>1. 들어갈 태양광</h2>
+<div class="cards">
+ <div class="card"><div class="k">설치 용량</div><div class="v" id="c_kw">-</div><div class="s" id="c_kws"></div></div>
+ <div class="card"><div class="k">한 해 발전량</div><div class="v" id="c_gen">-</div><div class="s">하루 평균 3.6시간 발전 기준</div></div>
+ <div class="card"><div class="k">한 해 전기 판매 금액</div><div class="v" id="c_rev">-</div><div class="s" id="c_revs"></div></div>
+</div>
+<p style="font-size:13px;color:#555;margin:10px 0 6px">파란 칸 = 태양광을 올릴 지붕(노란 칸을 누르면 넣고 빼기), 빨간 선 = 땅 경계, 남색 = 태양광 판</p>
+<div class="mapbox"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+<h2>2. 이렇게 하면 됩니다 — 방법 두 가지</h2>
+<div class="way best">
+ <h3>① 직접 설치하기<span class="tag">수익 큼</span></h3>
+ <p style="margin:0 0 6px">내 돈(또는 대출)으로 설치하고 전기를 팔아 생긴 수익을 모두 갖습니다.</p>
+ <table id="t_own"></table>
+</div>
+<div class="way">
+ <h3>② 지붕만 빌려주기<span class="tag">내 돈 0원</span></h3>
+ <p style="margin:0 0 6px">설치비와 관리는 사업자가 모두 맡고, 지붕 주인은 돈을 받기만 합니다.</p>
+ <table id="t_lease"></table>
+</div>
+
+<h2>3. 진행 순서</h2>
+<ol class="steps">
+ <li><b>무료 상담</b> — 이 화면의 결과로 어느 방법이 맞는지 같이 정합니다.</li>
+ <li><b>현장 확인·배치도</b> — 지붕 상태·구조를 보고 정확한 배치도와 수익표를 드립니다(무료).</li>
+ <li><b>한전 연결 확인</b> — 동네 전선에 전기를 보낼 여유가 있는지 한전에 확인합니다.</li>
+ <li><b>계약</b> — 직접 설치면 공사 계약, 빌려주기면 임대 계약을 맺습니다.</li>
+ <li><b>허가</b> — 발전사업 허가와 필요한 인허가를 대신 받아 드립니다.</li>
+ <li><b>공사</b> — 구조물·태양광 판·전기 공사를 합니다.</li>
+ <li><b>발전 시작</b> — 한전에 연결하면 그달부터 전기 판매 수익(또는 임대료)이 생깁니다.</li>
+</ol>
+
+<div class="cta">
+ <p><b id="cta_t">이 주소로 자세한 검토를 받아 보세요.</b><br>현장 확인과 배치도·수익표는 무료입니다.</p>
+ <a id="a_call" href="#">전화 상담</a>
+ <button id="b_copy">결과 복사해서 보내기</button>
+</div>
+
+<div class="warn">이 숫자는 <b>예상치</b>입니다. 위성사진의 건물 바닥 모양으로 잰 것이라 실제 지붕(기울기·옥상 설비·구조)과 다를 수 있고, 전기 판매 단가는 시장에 따라 오르내립니다. 한전 연결 여유는 상담 때 확인합니다.</div>
+</div>
+
+<p class="foot" id="foot"></p>
+</div>
+<script>
+// ── 바꿀 값(가정) ────────────────────────────────────────────
+// 출처: 국민솔라 공공개발 수익 배분 계산기 V13 261127(같은 사이트 ks-8gdva3seui의 var A)
+var A={smp:136.6,rec:49.6,hr:3.6,deg:0.005,unit:1750000,om:0.107276,years:20,cashUnit:25000};
+var BASE='2026-11-27';                       // 가정값 기준일
+var TEL='';                                  // 상담 전화번호(정해지면 넣음, 예 '1644-0000') — 비어 있으면 버튼 숨김
+var VK='CC5BA97B-3F14-4428-AE22-2403DD53DCC0',VD='localhost';   // 브이월드(부지 검토 쪽 ks-2x9jdh2h9t와 같은 키)
+var MW=1.134,ML=2.382,WATT=650,GAP=0.03,SB=0.5,D2R=Math.PI/180;   // 모듈·이격(부지 검토 쪽과 같음)
+// ─────────────────────────────────────────────────────────────
+function $(i){return document.getElementById(i)}
+function f(n,d){return Number(n).toLocaleString('ko-KR',{maximumFractionDigits:d||0})}
+function m(n){var s=n<0?'-':'';n=Math.abs(n);if(n<10000)return s+f(n)+'원';var w=Math.round(n/10000),e=Math.floor(w/10000),r=w%10000;
+ return s+(e?f(e)+'억'+(r?' '+f(r)+'만':''):f(r)+'만')+' 원'}
+function say(t,err){var x=$('msg');x.textContent=t;x.className='msg'+(err?' err':'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// ---- 브이월드(JSONP) ----
+var cbn=0;
+function vw(path,p){return new Promise(function(ok,no){
+ var n='_vw'+(++cbn),s=document.createElement('script'),done=false;
+ window[n]=function(d){done=true;delete window[n];s.remove();ok(d)};
+ p.key=VK;p.domain=VD;p.format='json';p.callback=n;
+ s.src='https://api.vworld.kr'+path+'?'+new URLSearchParams(p);
+ s.onerror=function(){if(!done){done=true;no(new Error('지도 서버(브이월드)가 응답하지 않습니다. 잠시 뒤 다시 해 보세요.'))}};
+ setTimeout(function(){if(!done){done=true;delete window[n];no(new Error('지도 서버 응답이 늦습니다. 잠시 뒤 다시 해 보세요.'))}},20000);
+ document.head.appendChild(s)})}
+function feats(r){var x=r&&r.response&&r.response.result&&r.response.result.featureCollection;return x?x.features:[]}
+function ring(g){var c=g.coordinates;if(g.type=='MultiPolygon')c=c[0];return c[0].map(function(p){return [+p[0],+p[1]]})}
+async function search(q){
+ var tries=[['address','road'],['address','parcel'],['place','']];
+ for(var i=0;i<tries.length;i++){
+  var p={service:'search',request:'search',version:'2.0',crs:'EPSG:4326',size:'1',page:'1',query:q,type:tries[i][0]};
+  if(tries[i][1])p.category=tries[i][1];
+  var r=await vw('/req/search',p),it=r.response&&r.response.result&&r.response.result.items;
+  if(it&&it.length)return {x:+it[0].point.x,y:+it[0].point.y};
+ }
+ throw new Error('주소를 찾지 못했습니다. 도로명 주소나 지번 주소로 다시 넣어 주세요.')}
+
+// ---- 좌표 ----
+var Z=19,O={x:0,y:0},C0=null,S={};
+function px(lon,lat){var s=256*Math.pow(2,Z),sn=Math.sin(lat*D2R);return [(lon+180)/360*s-O.x,(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*s-O.y]}
+function me(ll){return [(ll[0]-C0[0])*111320*Math.cos(C0[1]*D2R),(ll[1]-C0[1])*110540]}
+function unme(p){return [C0[0]+p[0]/(111320*Math.cos(C0[1]*D2R)),C0[1]+p[1]/110540]}
+function pts(ll){return ll.map(function(p){var q=px(p[0],p[1]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')}
+function inPoly(p,P){var c=false;for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j];
+ if((a[1]>p[1])!=(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function area(P){var s=0;for(var i=0,j=P.length-1;i<P.length;j=i++)s+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);return Math.abs(s/2)}
+// 다각형 A 안의 점 중 f에 드는 비율(12×12 표본)
+function share(A,fn){var xs=A.map(function(p){return p[0]}),ys=A.map(function(p){return p[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),tot=0,hit=0;
+ for(var a=0;a<12;a++)for(var c=0;c<12;c++){var q=[x0+(x1-x0)*(a+.5)/12,y0+(y1-y0)*(c+.5)/12];if(!inPoly(q,A))continue;tot++;if(fn(q))hit++}return tot?hit/tot:-1}
+
+// ---- 배치(부지 검토 쪽 fillAs와 같은 방식: 한 판 5°, 세로·가로 중 많은 쪽, 가장자리 0.5m) ----
+function dSeg(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));var x=a[0]+t*dx-p[0],y=a[1]+t*dy-p[1];return Math.sqrt(x*x+y*y)}
+function dPoly(p,P){var r=1e9;for(var i=0,j=P.length-1;i<P.length;j=i++)r=Math.min(r,dSeg(p,P[i],P[j]));return r}
+function fits(x,y,w,d,P){var c=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];
+ for(var i=0;i<4;i++)if(!inPoly(c[i],P)||dPoly(c[i],P)<SB)return false;
+ for(i=0;i<P.length;i++){var v=P[i];if(v[0]>x-SB&&v[0]<x+w+SB&&v[1]>y-SB&&v[1]<y+d+SB)return false}return true}
+function rot(p,a,c){var s=Math.sin(a),k=Math.cos(a),x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*k-y*s,c[1]+x*s+y*k]}
+function fillAs(ll,lay,oth){
+ var P=ll.map(me),ang=0,sc=-1;
+ for(var i=0,j=P.length-1;i<P.length;j=i++){var dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1],a=Math.atan2(dy,dx);
+  if(a>Math.PI/2)a-=Math.PI;if(a<=-Math.PI/2)a+=Math.PI;var l=Math.sqrt(dx*dx+dy*dy),s=Math.abs(a)<=Math.PI/4?l*Math.cos(a)*Math.cos(a):l*0.01;if(s>sc){sc=s;ang=a}}
+ var cx=0,cy=0;P.forEach(function(p){cx+=p[0];cy+=p[1]});var c=[cx/P.length,cy/P.length];
+ var L=P.map(function(p){return rot(p,-ang,c)}),w=lay=='h'?ML:MW,u=lay=='h'?MW:ML,dep=u*Math.cos(5*D2R),pitch=dep+GAP,step=w+GAP;
+ var X0=Math.min.apply(0,L.map(function(p){return p[0]})),X1=Math.max.apply(0,L.map(function(p){return p[0]})),Y0=Math.min.apply(0,L.map(function(p){return p[1]})),Y1=Math.max.apply(0,L.map(function(p){return p[1]}));
+ var Q=oth.map(function(R){return R.map(function(p){return rot(p,-ang,c)})});
+ function free(x,y){for(var q=0;q<Q.length;q++){var R=Q[q];for(var a=0;a<=2;a++)for(var b=0;b<=2;b++)if(inPoly([x+w*a/2,y+dep*b/2],R))return false}return true}
+ var big=area(P)>3000,sx=big?0.3:0.1,sy=big?0.6:0.25,best=[];   // 넓은 땅은 성기게(속도)
+ for(var ox=0;ox<step;ox+=sx)for(var oy=0;oy<pitch;oy+=sy){var got=[];
+  for(var y=Y0+oy;y+dep<=Y1;y+=pitch)for(var x=X0+ox;x+w<=X1;x+=step)if(fits(x,y,w,dep,L)&&free(x,y))got.push([x,y]);
+  if(got.length>best.length)best=got}
+ return best.map(function(t){return [[t[0],t[1]],[t[0]+w,t[1]],[t[0]+w,t[1]+dep],[t[0],t[1]+dep]].map(function(p){return rot(p,ang,c)})})}
+function fill(ll,oth){var v=fillAs(ll,'v',oth),h=fillAs(ll,'h',oth);return h.length>v.length?h:v}
+
+// ---- 주소 → 땅·지붕 ----
+async function run(){
+ var q=$('addr').value.trim();if(!q)return;
+ $('go').disabled=true;$('res').className='hide';say('주소 찾는 중…');
+ try{
+  var pt=await search(q);say('땅 경계 불러오는 중…');
+  var pf=feats(await vw('/req/data',{service:'data',request:'GetFeature',data:'LP_PA_CBND_BUBUN',geomFilter:'POINT('+pt.x+' '+pt.y+')',crs:'EPSG:4326',size:'1',geometry:'true'}));
+  if(!pf.length)throw new Error('그 자리에서 땅(필지)을 찾지 못했습니다.');
+  var P=ring(pf[0].geometry),xs=P.map(function(p){return p[0]}),ys=P.map(function(p){return p[1]});
+  var bb=[Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys)],mx=(bb[2]-bb[0])*0.05+0.00006,my=(bb[3]-bb[1])*0.05+0.00005;
+  S={addr:pf[0].properties.addr,parcel:P,view:[bb[0]-mx,bb[1]-my,bb[2]+mx,bb[3]+my]};
+  C0=[(S.view[0]+S.view[2])/2,(S.view[1]+S.view[3])/2];
+  say('건물 불러오는 중…');
+  var bf=feats(await vw('/req/data',{service:'data',request:'GetFeature',data:'LT_C_BLDGINFO',geomFilter:'BOX('+S.view.join(',')+')',crs:'EPSG:4326',size:'1000',geometry:'true'}).catch(function(){return {}}));
+  S.bldgs=bf.map(function(ft){return {ll:ring(ft.geometry),name:(ft.properties.bld_nm||'')+' '+(ft.properties.dong_nm||'')}});
+  // 땅 안에 60% 이상 든 건물 = 우리 지붕(큰 것부터, 이미 고른 것과 절반 넘게 겹치면 건너뜀)
+  var ord=S.bldgs.map(function(b,i){return i}).sort(function(a,b){return area(S.bldgs[b].ll)-area(S.bldgs[a].ll)});
+  S.on=[];ord.forEach(function(i){var b=S.bldgs[i];if(share(b.ll,function(q){return inPoly(q,P)})<0.6)return;
+   if(share(b.ll,function(q){return S.on.some(function(k){return inPoly(q,S.bldgs[k].ll)})})>=0.5)return;S.on.push(i)});
+  S.ground=!S.on.length;   // 건물이 없으면 땅 전체에 까는 것으로
+  say('태양광 판 배치 계산 중…');
+  await new Promise(function(r){setTimeout(r,20)});
+  calc();say('');$('res').className='';
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){say(e.message,true)}
+ $('go').disabled=false}
+
+function calc(){
+ var mods=[],oth=[],a=0;
+ if(S.ground){mods=fill(S.parcel,[]);a=area(S.parcel.map(me))}
+ else S.on.forEach(function(i){var ll=S.bldgs[i].ll;mods=mods.concat(fill(ll,oth));oth.push(ll.map(me));a+=area(ll.map(me))});
+ S.mods=mods;S.n=mods.length;S.kw=S.n*WATT/1000;S.area=a;
+ draw();money()}
+
+function draw(){
+ var v=S.view,W=860;
+ for(Z=19;Z>15;Z--){O={x:0,y:0};var a=px(v[0],v[3]),b=px(v[2],v[1]);if(b[0]-a[0]<=W*1.3)break}
+ O={x:0,y:0};var tl=px(v[0],v[3]),br=px(v[2],v[1]);O={x:tl[0],y:tl[1]};
+ var w=Math.round(br[0]-tl[0]),h=Math.round(br[1]-tl[1]),t='';
+ var x0=Math.floor(tl[0]/256),x1=Math.floor(br[0]/256),y0=Math.floor(tl[1]/256),y1=Math.floor(br[1]/256);
+ for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++)t+='<image href="https://api.vworld.kr/req/wmts/1.0.0/'+VK+'/Satellite/'+Z+'/'+y+'/'+x+'.jpeg" x="'+(x*256-O.x)+'" y="'+(y*256-O.y)+'" width="256" height="256"/>';
+ var g='';S.bldgs.forEach(function(b,i){g+='<polygon class="bd'+(S.on.indexOf(i)>=0?' on':'')+'" data-i="'+i+'" points="'+pts(b.ll)+'"><title>'+esc(b.name.trim()||'건물')+'</title></polygon>'});
+ g+='<polygon class="pc" points="'+pts(S.parcel)+'"/>';
+ S.mods.forEach(function(md){g+='<polygon class="md" points="'+pts(md.map(unme))+'"/>'});
+ var svg=$('map');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=t+g}
+
+$('map').addEventListener('click',function(ev){var t=ev.target;if(!t.classList||!t.classList.contains('bd'))return;
+ var i=+t.getAttribute('data-i'),k=S.on.indexOf(i);if(k>=0)S.on.splice(k,1);else S.on.push(i);
+ S.ground=false;say('다시 계산 중…');setTimeout(function(){calc();say(S.on.length?'':'지붕을 하나 이상 골라 주세요(노란 칸 누르기).')},20)});
+
+function money(){
+ var kw=S.kw,price=A.smp+A.rec,gen1=kw*A.hr*365,rev1=gen1*price,cost=kw*A.unit,tot=0,net=0;
+ for(var y=1;y<=A.years;y++){var r=kw*A.hr*365*(1-A.deg*(y-1))*price;tot+=r;net+=r*(1-A.om)}
+ var net1=rev1*(1-A.om),pay=cost/(net1||1);
+ $('c_kw').textContent=f(kw,1)+' kW';
+ $('c_kws').textContent=(S.ground?'땅 '+f(S.area)+'㎡ 전체에 깔 때':'지붕 '+S.on.length+'곳 · 바닥 '+f(S.area)+'㎡')+' · 판 '+f(S.n)+'장';
+ $('c_gen').textContent=f(gen1)+' kWh';
+ $('c_rev').textContent=m(rev1);$('c_revs').textContent='kWh당 '+f(price,1)+'원(SMP '+A.smp+' + REC '+A.rec+')';
+ $('t_own').innerHTML=kw?
+  '<tr><th>설치비(예상)</th><td class="n">'+m(cost)+'</td></tr>'+
+  '<tr><th>한 해 남는 돈(관리비 뺀 것)</th><td class="n"><b>'+m(net1)+'</b></td></tr>'+
+  '<tr><th>20년 동안 남는 돈 합계</th><td class="n"><b>'+m(net)+'</b></td></tr>'+
+  '<tr><th>설치비 되찾는 기간(대출 없이)</th><td class="n">약 '+f(pay,1)+'년</td></tr>'+
+  '<tr><td colspan="2" style="font-size:12px;color:#666">관리비 = 판매 금액의 '+f(A.om*100,1)+'%. 대출을 쓰면 이자만큼 줄어듭니다. 세금 전 금액.</td></tr>':'<tr><td>지붕을 골라 주세요.</td></tr>';
+ $('t_lease').innerHTML=kw?
+  '<tr><th>설치비·관리비</th><td class="n">0원 (사업자 부담)</td></tr>'+
+  '<tr><th>한 번에 받는 돈(현금지급형)</th><td class="n"><b>'+m(kw*A.cashUnit)+'</b></td></tr>'+
+  '<tr><td colspan="2" style="font-size:12px;color:#666">kW당 '+f(A.cashUnit)+'원을 착공 10%·완공 50%·한전 연결 40%로 나눠 받습니다. 해마다 받는 임대료 방식은 상담 때 따로 안내합니다.</td></tr>':'';
+ var t=(S.ground?'땅':'지붕')+' '+f(kw,1)+'kW · 한 해 판매 '+m(rev1);
+ $('cta_t').textContent=S.addr+' — '+t;
+ S.summary='[태양광 예상 수익]\n주소: '+S.addr+'\n용량: '+f(kw,1)+'kW (판 '+f(S.n)+'장)\n한 해 판매: '+m(rev1)+'\n직접 설치: 설치비 '+m(cost)+', 한 해 남는 돈 '+m(net1)+', 20년 '+m(net)+'\n빌려주기: 한 번에 '+m(kw*A.cashUnit)+'\n(예상치, '+BASE+' 기준)\n'+location.href.split('?')[0]+'?a='+encodeURIComponent($('addr').value.trim())}
+
+$('b_copy').onclick=function(){if(!S.summary)return;var done=function(){say('결과를 복사했습니다. 카톡·문자에 붙여 보내 주세요.')};
+ if(navigator.clipboard)navigator.clipboard.writeText(S.summary).then(done,function(){prompt('아래 글을 복사하세요',S.summary)});else prompt('아래 글을 복사하세요',S.summary)};
+if(TEL){$('a_call').href='tel:'+TEL.replace(/[^0-9]/g,'');$('a_call').textContent='전화 상담 '+TEL}else $('a_call').className='hide';
+$('go').onclick=run;$('addr').addEventListener('keydown',function(e){if(e.key=='Enter')run()});
+$('foot').textContent='계산 기준('+BASE+'): 전기 판매 단가 SMP '+A.smp+'원 + REC '+A.rec+'원/kWh, 하루 평균 발전 '+A.hr+'시간, 효율 해마다 '+(A.deg*100)+'% 줄어듦, 설치비 kW당 '+f(A.unit)+'원, 관리비 판매 금액의 '+f(A.om*100,1)+'%, 20년. 태양광 판 650W(1,134×2,382mm), 지붕 가장자리 0.5m 띄우고 5° 한 판으로 깐 기준. 지도·건물 자료: 국토교통부 브이월드. 입력한 주소는 저장하지 않습니다.';
+(function(){var a=new URLSearchParams(location.search).get('a');if(a){$('addr').value=a;run()}})();
+</script>
+</body>
+</html>
