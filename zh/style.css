@@ -141,6 +141,7 @@ html[lang=ja] .mast .mast-name{font-family:'Noto Serif JP',var(--serif)}
 .tbl .bar i{display:block;height:12px;flex:none}.tbl .bar .p{background:#1f6b45}.tbl .bar .m{background:#d9534f}
 .tbl .bar span{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl tr.sum td{font-weight:700;border-bottom:0}
+@media (max-width:600px){.tbl{margin:1.1em 0}.tbl table{font-size:.84em;line-height:1.45}.tbl th,.tbl td{padding:6px 6px}}  /* 261221 사용자: 휴대폰에서 요약 표 작게 */
 /* 261117 사용자: 제호 앞 동그란 로고 */
 .mast>a{display:inline-flex;align-items:center;gap:14px}
 .mast-logo{width:clamp(40px,7vw,64px);height:auto;flex:none}
@@ -191,10 +192,12 @@ html[lang=ja] .story-title,html[lang=ja] .mast h1{font-family:'Noto Serif JP',va
 .side-ads .adslot.sm{min-height:150px;display:flex;flex-direction:column;justify-content:center}
 /* 261118 사용자 "모바일 여기 광고 1개 더": 1면 왼쪽 기사 묶음 끝(mid), 휴대폰에서만 */
 .m-ad{display:none}
+.sec .first.solo{display:flex;gap:14px;align-items:flex-start}.sec .first.solo .th{flex:none;width:150px}.sec .first.solo .th img{width:150px;height:100px;object-fit:cover;display:block}
+.sec .first.solo p{display:block;font-size:14px;color:#666;line-height:1.55;margin:.4em 0 0}
 /* 261118 사용자 "여기도 광고": 1면 오른쪽 기사 밑 빈자리(rcol), PC에서만 */
 .r-ad{margin-top:16px}
 .r-ad .adslot.sm{min-height:150px;display:flex;flex-direction:column;justify-content:center}
-@media (max-width:900px){.r-ad{display:none}.m-ad{display:block;margin-top:16px}.side-ads{grid-template-columns:1fr}.side-ads>.adslot.sm:not(:last-child),.side-ads>.adbox:not(:last-child){display:none}}
+@media (max-width:900px){.r-ad{display:none}.m-ad{display:block;margin-top:16px}.m-ad:empty{display:none}.side-ads{grid-template-columns:1fr}.side-ads>.adslot.sm:not(:last-child),.side-ads>.adbox:not(:last-child){display:none}}
 .mast{position:relative}
 .mast-ad{position:absolute;top:50%;right:max(16px,calc(50% - 584px));transform:translateY(-50%);width:240px}
 .mast-ad .adbox{margin:0!important}
@@ -295,6 +298,7 @@ main img{filter:brightness(1.08) saturate(1.12) contrast(1.02)}
 .story-body .aisum ul{margin:0;padding-left:1.1em}
 .story-body .aisum li{font-size:15px;line-height:1.6;margin:.35em 0}
 .story-body .aisum li::marker{color:var(--accent)}
+.story-body .ainote{font-size:12.5px;color:#888;margin:.6em 0 0}
 .story-body .aisum-n{font-size:12.5px;color:#888;margin:.8em 0 0;padding-top:.6em;border-top:1px dashed #e3eaf2}
 .story-body .interest{border:1px solid var(--accent);background:var(--soft);padding:10px 14px;margin:0 0 20px;font-size:15px}
 .story-body .interest b{color:var(--accent);margin-right:6px}
