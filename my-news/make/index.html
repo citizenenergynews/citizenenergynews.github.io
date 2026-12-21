@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="시민에너지신문">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700;900&display=swap">
-<link rel="stylesheet" href="../../style.css?v=b5846c02">
+<link rel="stylesheet" href="../../style.css?v=f14e21d6">
 <script>(function(){var p=location.pathname,m=p.match(/^\/(ja|zh|en)\//),L=m?m[1]:'ko',q='';try{q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase()}catch(e){}
 if(['ko','ja','zh','en'].indexOf(q)>=0&&q!==L){location.replace((q==='ko'?'/':'/'+q+'/')+p.replace(/^\/(ja|zh|en)\//,'/').slice(1));return}
 document.documentElement.setAttribute('data-l',L.toUpperCase());window.SEN_L=L.toUpperCase();})();</script>
@@ -59,6 +59,7 @@ document.documentElement.setAttribute('data-l',L.toUpperCase());window.SEN_L=L.t
 .mn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mn-chips button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #c9dccf;background:#f3f8f4;color:#1f6b45;cursor:pointer}
 .mn-chips button.on{background:#1f6b45;color:#fff;border-color:#1f6b45}
+#mnRand{border-color:#c0392b;color:#c0392b}
 .mn-edit{display:none}
 .mn-edit.on{display:block}
 @media (max-width:900px){.mn-grid{grid-template-columns:1fr}.mn-out{order:-1}}
@@ -89,9 +90,15 @@ document.documentElement.setAttribute('data-l',L.toUpperCase());window.SEN_L=L.t
 <option value="econ">경제·증시 — 시황 보도처럼</option>
 <option value="warm">감동 미담 — 따뜻한 이야기</option>
 <option value="weather">날씨 예보 — 기상 특보처럼</option>
+<option value="food">맛집 탐방 — 맛집 소개 기사처럼</option>
 </select>
+<label>지면 디자인(판형) <small>고르면 오른쪽 지면에 바로 반영됩니다</small></label>
+<div class="mn-chips" id="mnSkins"><button type="button" data-v="basic" class="on">시민에너지신문 기본</button><button type="button" data-v="hoeoi">📜 옛날 호외</button><button type="button" data-v="tv">📺 TV 속보 자막</button><button type="button" data-v="sports">⚾ 스포츠 1면</button></div>
+<label>사진 위 도장 <small>사진 모서리에 빨간 도장을 찍습니다</small></label>
+<div class="mn-chips" id="mnStamps"><button type="button" data-v="" class="on">없음</button><button type="button" data-v="단독 입수">단독 입수</button><button type="button" data-v="긴급 속보">긴급 속보</button><button type="button" data-v="본인 부인 중">본인 부인 중</button><button type="button" data-v="현장 포착">현장 포착</button><button type="button" data-v="가정 평화 주의">가정 평화 주의</button></div>
 <div class="mn-btns">
 <button type="button" class="main" id="mnMake">기사 만들기</button>
+<button type="button" id="mnRand" title="신문 이름·누가·무슨 일·어디서·뉴스 풍·도장을 아무렇게나 골라 바로 기사를 만듭니다">🎲 랜덤 황당 기사</button>
 <button type="button" id="mnAgain" disabled title="'기사 만들기'를 누른 뒤 쓸 수 있습니다">다르게 쓰기</button>
 <button type="button" id="mnEditBtn" disabled title="'기사 만들기'를 누른 뒤 쓸 수 있습니다">글 직접 고치기</button>
 </div>
@@ -159,6 +166,14 @@ function styled(k,v){var S=v.S,E=v.E,P=v.P,D=v.D,qE="'"+E+"'";
       ['현장을 지나던 가족은 "갑자기 들이닥쳐 미처 대비하지 못했다"고 전했다.','한 가족은 "예보를 봤는데도 이 정도일 줄은 몰랐다"고 했다.'],
       ['에너지 전문가는 "오늘처럼 볕 좋은 날은 태양광도, '+S+'도 힘이 넘친다"고 설명했다.','기상 전문가는 "'+S+' 주변은 당분간 변덕스러운 날씨가 이어질 수 있다"고 내다봤다.'],
       ['내일은 대체로 맑겠으나 '+S+'의 기분에 따라 곳곳에 변수가 있겠다.','외출 전 '+S+'의 표정을 꼭 확인하길 바란다.']]};
+  // 261221 사용자 "맛집 풍 추가": 가게 분위기 → 대표 메뉴·맛 → 손님 관계자 한마디 → 재방문. 실제 가게 깎아내리기·과장 광고 말투('최고'·'1등'·'꼭 가라') 쓰지 않음
+  if(k=='food')return {head:[S+'의 '+qE+', 한 입에 반했다','[맛집 탐방] '+P+'에서 만난 '+S+'의 '+qE,'"또 생각나는 맛" '+P+' 식탁 위 '+qE],
+    sub:['정갈한 한 상에 은은한 향… 손님들 "다음엔 가족과 함께"','따뜻한 한 그릇에 하루 피로가 풀렸다… '+P+' 식탁 풍경'],
+    b:[[D+' 찾은 '+P+'. 문을 열자 고소한 냄새가 먼저 손님을 맞았다. 이날의 주인공은 '+S+'의 '+qE+J(E,'ida')+'.',S+J(S,'ig')+' 내놓은 '+qE+J(E,'ig')+' '+D+' '+P+'에서 손님들의 입맛을 사로잡았다.'],
+      [P+' 안은 소박하지만 깔끔하게 정돈돼 있었다. 창가 자리에는 볕이 잘 들었고 주방에서는 도마 소리가 쉬지 않았다.',P+' 식탁에는 어느새 수저가 가지런히 놓였다. 오래 머물고 싶어지는 편안한 분위기다.'],
+      ['대표 메뉴 '+qE+J(E,'en')+' 첫 숟가락부터 깊은 맛이 났다. 간은 세지 않고 재료 맛이 살아 있었다.',qE+J(E,'el')+' 한 입 넣자 따뜻한 기운이 입안에 퍼졌다. 자꾸 손이 가는 담백한 맛이다.'],
+      ['한 손님 관계자는 "말없이 한 그릇을 다 비웠다. 이 맛이 생각나서 또 올 것 같다"고 말했다.','옆자리 손님 관계자는 "정성이 느껴지는 맛"이라며 "다음엔 가족과 함께 오겠다"고 했다.'],
+      ['든든하게 배를 채운 손님들은 벌써 다음 방문 날짜를 정했다는 후문이다.','에너지 업계 관계자는 "이 한 그릇이면 오후 내내 충전 완료"라며 웃었다. '+S+'의 다음 메뉴가 벌써 기다려진다.']]};
   return null}
 function write(){var v=V(),S=v.S,E=v.E,P=v.P,D=v.D,qE="'"+E+"'",st=styled($('mnStyle').value,v);
   if(st){$('mnHead').value=pick(st.head,0);$('mnSub').value=pick(st.sub,1);
@@ -190,29 +205,97 @@ function wrap(t,w){var out=[],line='';t.split(' ').forEach(function(wd){
     if(line)out.push(line);line='';
     while(cx.measureText(wd).width>w){var k=wd.length;while(k>1&&cx.measureText(wd.slice(0,k)).width>w)k--;out.push(wd.slice(0,k));wd=wd.slice(k)}
     line=wd});if(line)out.push(line);return out}
-function lines(t,font,w,y,lh,max){cx.font=font;var a=wrap(t,w);if(max&&a.length>max){a=a.slice(0,max);a[max-1]=a[max-1].replace(/.$/,'…')}
-  a.forEach(function(s,i){cx.fillText(s,M,y+i*lh)});return y+a.length*lh}
-function draw(){var v=V(),w=W-2*M,y;
-  cx.fillStyle='#fbf8f0';cx.fillRect(0,0,W,H);cx.fillStyle='#141414';cx.textBaseline='top';
-  cx.textAlign='center';var fs=84;cx.font='900 84px '+SERIF;var nw=cx.measureText(v.N).width;if(nw>w)fs=Math.floor(84*w/nw);
-  cx.font='900 '+fs+'px '+SERIF;cx.fillText(v.N,W/2,M+(84-fs)/2);
+function clip(a,max){if(max&&a.length>max){a=a.slice(0,max);a[max-1]=a[max-1].replace(/.$/,'…')}return a}
+function lines(t,font,w,y,lh,max,x){cx.font=font;var a=clip(wrap(t,w),max);
+  a.forEach(function(s,i){cx.fillText(s,x==null?M:x,y+i*lh)});return y+a.length*lh}
+// 261221 사용자 "재미 요소": 지면 디자인(판형) 4종 + 사진 위 빨간 도장. 어느 판형이든 '가상 기사' 표시는 빼지 않음
+var skin='basic',stamp='',FOOT='※ 재미로 만든 가상 기사입니다 · 실제 보도가 아닙니다 · citizenenergynews.com/my-news';
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function fitFont(t,font,size,lim){cx.font=font.replace('@',size);var nw=cx.measureText(t).width;if(nw>lim){size=Math.floor(size*lim/nw);cx.font=font.replace('@',size)}return size}
+// 사진(없으면 예시 그림)을 칸에 꽉 채우고, 고른 도장을 오른쪽 위 모서리에 찍음
+function pic(x,y,w,h,filt,frame){cx.save();if(filt)cx.filter=filt;
+  if(photo){var r=Math.max(w/photo.width,h/photo.height),sw=w/r,sh=h/r;cx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,x,y,w,h)}
+  else samplePic(x,y,w,h);cx.restore();
+  if(frame){cx.strokeStyle=frame;cx.lineWidth=6;cx.strokeRect(x+3,y+3,w-6,h-6)}
+  stampOn(x,y,w,h)}
+function stampOn(x,y,w,h){if(!stamp)return;cx.save();cx.font='900 46px '+SANS;var bw=cx.measureText(stamp).width+60,bh=88;
+  cx.translate(x+w-bw/2-30,y+bh/2+34);cx.rotate(-0.13);cx.globalAlpha=.92;
+  cx.fillStyle='rgba(255,255,255,.6)';rr(-bw/2,-bh/2,bw,bh,10);cx.fill();
+  cx.strokeStyle='#d0021b';cx.lineWidth=7;rr(-bw/2,-bh/2,bw,bh,10);cx.stroke();cx.lineWidth=2.5;rr(-bw/2+10,-bh/2+10,bw-20,bh-20,6);cx.stroke();
+  cx.fillStyle='#d0021b';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(stamp,0,3);cx.restore()}
+// 사진 아래: 사진 설명 → 본문(남는 칸만큼) → 맨 아래 '가상 기사' 띠. 본문 줄 수를 먼저 재고 남는 높이를 사진에 줌
+function flow(v,y,o){var w=W-2*M,foot=H-M-56,lh=o.lh||45;cx.font=o.bf;var bl=wrap($('mnBody').value,w),ph=Math.max(300,foot-y-bl.length*lh-70);
+  pic(M,y,w,ph,o.filt,o.frame);y+=ph+10;cx.textAlign='left';cx.fillStyle=o.cap;cx.font='400 21px '+(o.ff||SANS);
+  cx.fillText('▲ '+v.P+'에서 포착된 '+v.S+'의 모습. '+(photo?'사진=독자 제공':'(예시 그림 — 사진을 넣으면 바뀝니다)'),M,y);
+  y+=46;cx.fillStyle=o.bc;cx.font=o.bf;var room=Math.floor((foot-y-8)/lh);bl=room>0?clip(bl,room):[];
+  bl.forEach(function(s,i){cx.fillText(s,M,y+i*lh)});
+  cx.fillStyle=o.fb;cx.fillRect(0,H-M-40,W,M+40);cx.fillStyle=o.fc||'#fff';cx.font='700 22px '+(o.ff||SANS);cx.textAlign='center';
+  cx.fillText(o.foot||FOOT,W/2,H-M-26);cx.textAlign='left'}
+function draw(){var v=V();cx.save();cx.textBaseline='top';cx.textAlign='left';cx.globalAlpha=1;
+  ({hoeoi:drawHoeoi,tv:drawTv,sports:drawSports}[skin]||drawBasic)(v);cx.restore()}
+// ① 기본: 시민에너지신문 초록·베이지
+function drawBasic(v){var w=W-2*M,y;
+  cx.fillStyle='#fbf8f0';cx.fillRect(0,0,W,H);cx.fillStyle='#141414';
+  cx.textAlign='center';var fs=fitFont(v.N,'900 @px '+SERIF,84,w);cx.fillText(v.N,W/2,M+(84-fs)/2);
   cx.font='500 22px '+SANS;cx.fillStyle='#555';cx.fillText((v.D||'')+'  ·  제1호  ·  재미로 만든 가상 기사',W/2,M+104);
   cx.textAlign='left';cx.fillStyle='#141414';cx.fillRect(M,M+140,w,4);cx.fillRect(M,M+148,w,1);
   y=lines($('mnHead').value,'900 60px '+SERIF,w,M+176,76,2)+6;
   cx.fillStyle='#444';y=lines($('mnSub').value,'700 30px '+SERIF,w,y,42,2)+6;
-  cx.fillStyle='#1f6b45';cx.font='700 24px '+SANS;cx.fillText(v.R+' 기자',M,y);y+=42;cx.fillStyle='#141414';
-  // 본문 줄 수를 먼저 재고 남는 높이를 사진에 줌
-  cx.font='400 29px '+SANS;var bl=wrap($('mnBody').value,w),foot=H-M-56,lh=45,bodyH=bl.length*lh;
-  var ph=Math.max(300,foot-y-bodyH-70);
-  if(photo){var r=Math.max(w/photo.width,ph/photo.height),sw=w/r,sh=ph/r;
-    cx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,M,y,w,ph)}
-  else samplePic(M,y,w,ph);
-  y+=ph+10;cx.fillStyle='#666';cx.font='400 21px '+SANS;cx.fillText('▲ '+v.P+'에서 포착된 '+v.S+'의 모습. '+(photo?'사진=독자 제공':'(예시 그림 — 사진을 넣으면 바뀝니다)'),M,y);
-  y+=46;cx.fillStyle='#141414';cx.font='400 29px '+SANS;var room=Math.floor((foot-y-8)/lh);
-  if(bl.length>room){bl=bl.slice(0,room);bl[room-1]=bl[room-1].replace(/.$/,'…')}
-  bl.forEach(function(s,i){cx.fillText(s,M,y+i*lh)});
-  cx.fillStyle='#1f6b45';cx.fillRect(0,H-M-40,W,M+40);cx.fillStyle='#fff';cx.font='700 22px '+SANS;cx.textAlign='center';
-  cx.fillText('※ 재미로 만든 가상 기사입니다 · 실제 보도가 아닙니다 · citizenenergynews.com/my-news',W/2,H-M-26);cx.textAlign='left'}
+  cx.fillStyle='#1f6b45';cx.font='700 24px '+SANS;cx.fillText(v.R+' 기자',M,y);y+=42;
+  flow(v,y,{bf:'400 29px '+SANS,bc:'#141414',cap:'#666',fb:'#1f6b45'})}
+// ② 옛날 황토색 호외: 바랜 종이 + 명조 + 빨간 「호외」 원형 도장 + 먹 바탕 흰 글씨 제목 + 세피아 사진
+function hoStamp(x,y,r){cx.save();cx.translate(x,y);cx.rotate(-0.2);cx.globalAlpha=.9;cx.strokeStyle=cx.fillStyle='#c8102e';
+  cx.lineWidth=7;cx.beginPath();cx.arc(0,0,r,0,7);cx.stroke();cx.lineWidth=2.5;cx.beginPath();cx.arc(0,0,r-12,0,7);cx.stroke();
+  cx.textAlign='center';cx.textBaseline='middle';cx.font='900 '+Math.round(r*.6)+'px '+SERIF;cx.fillText('호',0,-r*.29);cx.fillText('외',0,r*.33);
+  cx.font='700 '+Math.round(r*.2)+'px '+SERIF;cx.fillText('★',-r*.64,0);cx.fillText('★',r*.64,0);cx.restore()}
+function drawHoeoi(v){var w=W-2*M,y,INK='#2b1a0c',PAPER='#f1e3bd';
+  cx.fillStyle='#e3cf9c';cx.fillRect(0,0,W,H);
+  var g=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.78);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(105,65,15,.42)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  [[150,320,95],[900,540,125],[280,1060,150],[970,1190,75],[640,215,60],[520,760,180]].forEach(function(s){cx.fillStyle='rgba(135,90,30,.09)';cx.beginPath();cx.arc(s[0],s[1],s[2],0,7);cx.fill()});
+  cx.fillStyle=INK;cx.textAlign='center';var fs=fitFont(v.N,'900 @px '+SERIF,80,w-330);cx.fillText(v.N,W/2,M+6+(80-fs)/2);
+  cx.font='500 22px '+SERIF;cx.fillStyle='#5a4426';cx.fillText((v.D||'')+'  ·  號外  ·  재미로 만든 가상 기사',W/2,M+104);
+  hoStamp(M+76,M+68,68);
+  cx.strokeStyle=INK;cx.lineWidth=2;cx.strokeRect(W-M-120,M+8,120,104);cx.fillStyle=INK;cx.font='700 22px '+SERIF;cx.fillText('특별 발행',W-M-60,M+26);cx.fillText('값 0원',W-M-60,M+66);
+  cx.textAlign='left';cx.fillRect(M,M+140,w,6);cx.fillRect(M,M+152,w,2);
+  y=M+172;cx.font='900 62px '+SERIF;var hl=clip(wrap($('mnHead').value,w-48),2),hh=hl.length*80+26;
+  cx.fillStyle=INK;cx.fillRect(M,y,w,hh);cx.fillStyle=PAPER;hl.forEach(function(s,i){cx.fillText(s,M+24,y+16+i*80)});y+=hh+16;
+  cx.fillStyle=INK;y=lines($('mnSub').value,'700 30px '+SERIF,w,y,42,2)+6;
+  cx.fillStyle='#8b1a1a';cx.font='700 24px '+SERIF;cx.fillText('【'+v.R+' 기자】',M,y);y+=42;
+  flow(v,y,{bf:'400 28px '+SERIF,lh:44,bc:INK,cap:'#5a4426',fb:INK,fc:PAPER,ff:SERIF,filt:'sepia(.85) contrast(1.05) brightness(.95)',frame:INK})}
+// ③ TV 속보 자막판: 어두운 화면 + LIVE·긴급속보 배지 + 아래 자막(제목) + 맨 아래 뉴스 흐름 자막 바
+function drawTv(v){var w=W-2*M,y,RED='#d90a1e',NAVY='#0e2452',t=new Date(),clk=('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
+  cx.fillStyle='#0a0d14';cx.fillRect(0,0,W,H);
+  cx.fillStyle=RED;rr(M,M,150,58,6);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(M+30,M+29,10,0,7);cx.fill();cx.font='900 34px '+SANS;cx.fillText('LIVE',M+50,M+10);
+  cx.fillStyle='#fff';rr(M+164,M,196,58,6);cx.fill();cx.fillStyle=RED;cx.font='900 32px '+SANS;cx.textAlign='center';cx.fillText('긴급속보',M+262,M+11);
+  cx.textAlign='right';cx.fillStyle='#fff';fitFont(v.N,'900 @px '+SANS,38,w-400);cx.fillText(v.N,W-M,M);
+  cx.font='500 19px '+SANS;cx.fillStyle='#9aa4b8';cx.fillText('재미로 만든 가상 화면 · '+clk,W-M,M+44);cx.textAlign='left';
+  var py=M+82,ph=640;pic(0,py,W,ph);
+  cx.font='700 22px '+SANS;var tag='현장 · '+v.P+(photo?' · 사진=독자 제공':' · 예시 그림'),tw=cx.measureText(tag).width+28;
+  cx.fillStyle='rgba(0,0,0,.6)';rr(M,py+20,tw,42,6);cx.fill();cx.fillStyle='#fff';cx.fillText(tag,M+14,py+29);
+  y=py+ph-50;cx.font='700 24px '+SANS;var lb='긴급속보  |  '+(v.D||''),lw=cx.measureText(lb).width+36;
+  cx.fillStyle=RED;cx.fillRect(0,y,M+lw,46);cx.fillStyle='#fff';cx.fillText(lb,M+18,y+10);y+=46;
+  cx.font='900 52px '+SANS;var hl=clip(wrap($('mnHead').value,w-20),2),hh=hl.length*64+28;
+  cx.fillStyle=NAVY;cx.fillRect(0,y,W,hh);cx.fillStyle=RED;cx.fillRect(0,y,14,hh);cx.fillStyle='#fff';hl.forEach(function(s,i){cx.fillText(s,M+10,y+16+i*64)});y+=hh;
+  cx.fillStyle='#e9edf5';cx.fillRect(0,y,W,56);cx.fillStyle=NAVY;var sl=clip(wrap($('mnSub').value,w-20),1);lines(sl[0]||'','700 28px '+SANS,w-20,y+12,40,1,M+10);y+=56+24;
+  cx.fillStyle='#ffd400';cx.font='700 24px '+SANS;cx.fillText(v.R+' 기자 (현장 연결)',M,y);y+=42;
+  var ty=H-M-40-64;cx.fillStyle='#e6e9f0';cx.font='400 27px '+SANS;var bl=wrap($('mnBody').value,w),room=Math.floor((ty-16-y)/42);bl=room>0?clip(bl,room):[];
+  bl.forEach(function(s,i){cx.fillText(s,M,y+i*42)});
+  cx.fillStyle='#081633';cx.fillRect(0,ty,W,64);cx.fillStyle='#ffd400';cx.fillRect(0,ty,170,64);cx.fillStyle='#111';cx.font='900 30px '+SANS;cx.textAlign='center';cx.fillText('NEWS',85,ty+15);cx.textAlign='left';
+  cx.fillStyle='#fff';cx.font='500 26px '+SANS;var tk=$('mnBody').value.replace(/([.!?])\s+/g,'$1  ▶  '),tl=clip(wrap('▶  '+tk,W-190-M),1);cx.fillText(tl[0]||'',190,ty+17);
+  cx.fillStyle='#000';cx.fillRect(0,H-M-40,W,M+40);cx.fillStyle='#bfc5d2';cx.font='700 22px '+SANS;cx.textAlign='center';
+  cx.fillText('※ 재미로 만든 가상 화면입니다 · 실제 방송·보도가 아닙니다 · citizenenergynews.com/my-news',W/2,H-M-26);cx.textAlign='left'}
+// ④ 스포츠 1면: 빨강 제호 + 노랑 띠에 굵은 기울임 제목(첫 줄 빨강) + 검정 부제 띠
+function drawSports(v){var w=W-2*M,y,RED='#e10600',YEL='#ffe100';
+  cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.fillStyle=RED;cx.fillRect(0,0,W,M+132);
+  var fs=fitFont(v.N,'italic 900 @px '+SANS,86,w-270);cx.fillStyle='#fff';cx.fillText(v.N,M,M+4+(86-fs)/2);
+  cx.fillStyle=YEL;rr(W-M-230,M+10,230,64,8);cx.fill();cx.fillStyle='#111';cx.font='italic 900 40px '+SANS;cx.textAlign='center';cx.fillText('SPORTS',W-M-115,M+19);
+  cx.fillStyle='#fff';cx.font='700 22px '+SANS;cx.textAlign='right';cx.fillText((v.D||'')+'  ·  재미로 만든 가상 기사',W-M,M+96);cx.textAlign='left';
+  y=M+132;cx.font='italic 900 82px '+SANS;var hl=clip(wrap($('mnHead').value,w-20),2),hh=hl.length*96+30;
+  cx.fillStyle=YEL;cx.fillRect(0,y,W,hh);hl.forEach(function(s,i){cx.fillStyle=i?'#111':RED;cx.fillText(s,M,y+18+i*96)});y+=hh;
+  cx.font='700 30px '+SANS;var sl=clip(wrap($('mnSub').value,w),2),sh=sl.length*42+24;cx.fillStyle='#111';cx.fillRect(0,y,W,sh);
+  cx.fillStyle='#fff';sl.forEach(function(s,i){cx.fillText(s,M,y+12+i*42)});y+=sh+14;
+  cx.fillStyle=RED;cx.font='900 24px '+SANS;cx.fillText(v.R+' 기자',M,y);y+=40;
+  flow(v,y,{bf:'500 28px '+SANS,lh:43,bc:'#111',cap:'#555',fb:RED,frame:'#111'})}
 // 261221 사용자 "사진 올리기 전에도 첫 화면에 샘플 1면": 사진 자리에 예시 그림(하늘·해·태양광 지붕 집)
 function samplePic(x,y,w,h){var g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#bfe0f2');g.addColorStop(1,'#eef6ea');
   cx.fillStyle=g;cx.fillRect(x,y,w,h);var gy=y+h*.78;cx.fillStyle='#9cc48a';cx.fillRect(x,gy,w,y+h-gy);
@@ -270,10 +353,38 @@ $('mnPaper').oninput=function(){chips();draw()};
 // 261221 사용자 "칩 누르면 테마에 맞는 예시 문구로": 누가·무슨 일 칸이 비었거나 예시 그대로일 때만 바꿈(독자가 쓴 글은 그대로, 안내 글씨는 늘 바꿈)
 var THEME={'우리집 신문':['우리 가족','주말 대청소 대성공'],'거실 일보':['아빠','리모컨 쟁탈전 첫 승리'],'육아 타임스':['우리 아기','첫 걸음마 성공'],
   '멍냥 일보':['우리 집 강아지','산책 100일 연속 달성'],'주간 우리반':['우리 반','학급 텃밭 첫 수확'],'햇살 가족신문':['우리 가족','베란다 태양광 첫 전기 생산']};
-function isEx(id,k){var t=$(id).value.trim();if(!t)return true;for(var n in THEME)if(THEME[n][k]==t)return true;return false}
+var FOOD_EX='엄마표 김치찌개';function exWhat(t){return $('mnStyle').value=='food'?FOOD_EX:t[1]}
+function isEx(id,k){var t=$(id).value.trim();if(!t)return true;if(k==1&&t==FOOD_EX)return true;for(var n in THEME)if(THEME[n][k]==t)return true;return false}
 [].forEach.call($('mnChips').children,function(b){b.onclick=function(){var t=THEME[b.textContent];$('mnPaper').value=b.textContent;chips();
-  if(t){['mnWho','mnWhat'].forEach(function(id,k){if(isEx(id,k))$(id).value=t[k];$(id).placeholder=t[k]})}write()}});
+  if(t){['mnWho','mnWhat'].forEach(function(id,k){var x=k?exWhat(t):t[0];if(isEx(id,k))$(id).value=x;$(id).placeholder=x})}write()}});
+$('mnStyle').onchange=function(){var t=THEME[$('mnPaper').value.trim()]||THEME['우리집 신문'],x=exWhat(t);if(isEx('mnWhat',1)){$('mnWhat').value=x;$('mnWhat').placeholder=x}write()};
 chips();
+// 판형·도장 고르기: 글은 그대로 두고 지면만 다시 그림
+function pickChip(box,val){[].forEach.call($(box).children,function(b){b.classList.toggle('on',b.getAttribute('data-v')==val)})}
+function setSkin(s){skin=s;pickChip('mnSkins',s);draw()}
+function setStamp(s){stamp=s;pickChip('mnStamps',s);draw()}
+[].forEach.call($('mnSkins').children,function(b){b.onclick=function(){setSkin(b.getAttribute('data-v'))}});
+[].forEach.call($('mnStamps').children,function(b){b.onclick=function(){setStamp(b.getAttribute('data-v'))}});
+// 🎲 랜덤 황당 기사: [신문 이름, 누가, 무슨 일, 어디서, 뉴스 풍, 도장] 조합 하나를 골라 칸을 채우고 바로 기사까지 만듦(판형은 독자가 고른 그대로)
+var RAND=[['멍냥 일보','우리 집 고양이','새벽 3시 우다다 사상 최대치 경신','거실','news','현장 포착'],
+  ['거실 일보','아빠','리모컨 독점 72시간째','소파','sports','본인 부인 중'],
+  ['육아 타임스','우리 아기','이유식 전량 바닥 투척','식탁','weather','긴급 속보'],
+  ['우리집 신문','엄마','냉장고 속 정체불명 반찬통 발굴','주방','news','단독 입수'],
+  ['주간 우리반','우리 반 반장','급식 우유 10팩 연속 완주','교실','sports','현장 포착'],
+  ['거실 일보','막내','숙제 3분 만에 끝냈다는 주장','공부방','econ','본인 부인 중'],
+  ['햇살 가족신문','할머니','베란다 상추 수확량 역대 최고','베란다','econ','단독 입수'],
+  ['멍냥 일보','우리 집 강아지','택배 상자 점령 작전 성공','현관','sports','긴급 속보'],
+  ['우리집 신문','아빠','방귀 소리 데시벨 신기록','안방','weather','가정 평화 주의'],
+  ['거실 일보','첫째','게임 딱 한 판만 5시간째','거실','news','본인 부인 중'],
+  ['육아 타임스','우리 아기','아빠 안경 기습 압수','아기방','warm','현장 포착'],
+  ['햇살 가족신문','아빠','라면 물 조절 완벽 성공','주방','food','단독 입수'],
+  ['멍냥 일보','고양이 나비','키보드 위 낮잠 6시간','서재','econ','가정 평화 주의'],
+  ['우리집 신문','남편','양말 뒤집어 벗기 100일 연속','세탁실','news','가정 평화 주의'],
+  ['주간 우리반','담임 선생님','깜짝 쪽지시험 예고','교실','weather','긴급 속보'],
+  ['거실 일보','엄마','주말 대청소 기습 선포','거실','weather','긴급 속보']],lastR=-1;
+$('mnRand').onclick=function(){var i;do{i=Math.floor(Math.random()*RAND.length)}while(i==lastR);lastR=i;var r=RAND[i];
+  $('mnPaper').value=r[0];$('mnWho').value=r[1];$('mnWhat').value=r[2];$('mnWhere').value=r[3];$('mnStyle').value=r[4];chips();
+  stamp=r[5];pickChip('mnStamps',r[5]);seed=Math.floor(Math.random()*6);$('mnMake').onclick()};
 // 금칙어(욕설·성적 표현) — 중계(나만의뉴스_중계.gs BAD)와 같은 목록. 걸리면 저장·공유·보내기 막음
 var BAD=['씨발','시발','ㅅㅂ','좆','병신','ㅂㅅ','개새','지랄','니미','느금','보지','자지','섹스','야동','포르노','강간','fuck','shit','porn','sex'];
 function badWord(){var t=['mnHead','mnSub','mnBody','mnWho','mnWhat','mnPaper','mnRep','mnWhere'].map(function(i){return $(i).value}).join(' ').toLowerCase().replace(/\s/g,'');
@@ -309,6 +420,6 @@ if(document.fonts)Promise.all([document.fonts.load('900 60px "Noto Serif KR"'),d
 
 </main>
 <footer class="foot"><div class="wrap"><strong><span class="ml-ko">시민에너지신문</span></strong><div class="legal"><span class="ml-ko">제호 시민에너지신문 · 등록번호 부산,아00715 · 등록일 2026.11.09 · 발행연월일 2026.11.12 · 발행인 김재호 · 편집인 김대오 · 청소년보호책임자 김대오 · 주소 부산광역시 사하구 하신중앙로 180 · 전화 1644-2358</span></div><span id="foot-txt"></span> · <a href="../../ad/"><span class="ml-ko">광고문의</span></a> · <a href="../../privacy/"><span class="ml-ko">개인정보처리방침</span></a> · <a href="../../terms/"><span class="ml-ko">이용약관</span></a> · <a href="../../about/"><span class="ml-ko">신문사 소개</span></a> · <a href="../../help/"><span class="ml-ko">고객센터</span></a> · <a href="../../help/rules/#fix"><span class="ml-ko">정정·반론 신청</span></a></div></footer>
-<script src="../../site.js?v=b5846c02"></script>
+<script src="../../site.js?v=f14e21d6"></script>
 </body>
 </html>
