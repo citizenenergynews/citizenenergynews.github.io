@@ -117,13 +117,13 @@ td.big input{font-size:18px;width:130px;font-weight:bold}
 <tr><th>구분</th><th>효과 요약</th><th>단위</th><th>비고/산출근거</th></tr>
 </table></div>
 
-<p class="foot">주) 생산유발계수(태양광 2.461), 부가가치유발계수(태양광 0.708), 고용유발계수(6.419명/10억원)는 한국에너지공단 2022년 「재생에너지 확대 시 에너지 관련 산업 등에 미치는 영향」 용역 보고서 계수를 적용(원본 엑셀 값 그대로).<br>
+<p class="foot">주) 생산유발계수(태양광 2.461), 부가가치유발계수(태양광 0.708), 고용유발계수(태양광 6.367명/10억원)는 한국에너지공단 2022년 「재생에너지 확대 시 에너지 관련 산업 등에 미치는 영향」 용역 보고서 계수를 적용(고용유발계수는 원본 엑셀에 든 풍력값 6.419 대신 태양광 값을 씀).<br>
 전력배출계수 0.45941 tCO2eq/MWh(온실가스종합정보센터), 석유환산계수 0.23 TOE/MWh.<br><span id="foot"></span></p>
 </div>
 <script>
 // 원본: KS(범용) 국민솔라(10MW)종합 V11 261127.xlsx — (기준)황산공원 시트 값 그대로
 var D={kw:10000,smp:136.6,rec:49.6,unit:1750,pf:80,rate:4.8,om:25000,etc:40000};// O&M·기타는 천원/MW·년(엑셀 L12·L14)
-var H={hr:3.6,deg:0.005,grace:1,repay:19,years:20,eco:{prod:2.461,va:0.708,job:6.419},co2:0.45941,toe:0.23};
+var H={hr:3.6,deg:0.005,grace:1,repay:19,years:20,eco:{prod:2.461,va:0.708,job:6.367},co2:0.45941,toe:0.23};
 var K=['kw','smp','rec','unit','pf','rate','om','etc'];
 function $(i){return document.getElementById(i)}
 function f(n,d){return n.toLocaleString('ko-KR',{maximumFractionDigits:d||0})}
