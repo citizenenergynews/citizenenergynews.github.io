@@ -17,23 +17,96 @@ set(L);
 // 방문자 집계(구글 애널리틱스)
 (function(){var id='G-CC8TZ9T7TV';var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);gtag('config','G-FRN7DSNL76');})();  // 261112 사용자 계정 GA 추가(기존 CC8T는 다른 계정 것이라 유지)
-// 공감·공유 (대표 지시 261023). 공감 수는 abacus.jasoncameron.dev 무료 카운터, 중복 공감은 브라우저에 기억
-(function(){var as=document.querySelectorAll('.acts');if(!as.length)return;
-var id=as[0].getAttribute('data-id'),NS='https://abacus.jasoncameron.dev/',K='citizenenergynews/'+id;
-var done=false;try{done=localStorage.getItem('sen-like-'+id)==='1'}catch(e){}
-function each(f){for(var i=0;i<as.length;i++)f(as[i])}
-function show(v){if(typeof v==='number')each(function(a){a.querySelector('.like b').textContent=v})}
-if(done)each(function(a){a.querySelector('.like').classList.add('on')});
-fetch(NS+'get/'+K).then(function(r){return r.json()}).then(function(j){show(j.value||0)}).catch(function(){});
-var MSG={KO:'URL이 복사되었습니다.',JA:'URLをコピーしました。',ZH:'网址已复制。',EN:'URL copied.'};
+// 기사 쪽 단추 (261223 사용자 "다 반영해줘") — 제목 아래 듣기·요약 카드·공유, 기사 끝 반응 3가지(옛 '공감' 하나를 나눔 — 무엇을 더 쓸지 고르는 자료)
+// 반응 수는 abacus.jasoncameron.dev 무료 카운터(이름은 64자까지 — 첫 반응은 옛 공감 수를 이어 씀), 한 사람 한 번은 브라우저에 기억
+(function(){var a=document.querySelector('.acts');if(!a)return;
+var id=a.getAttribute('data-id'),num=id.split('_')[0],NS='https://abacus.jasoncameron.dev/';
 function lang(){return document.documentElement.getAttribute('data-l')||'KO'}
 function url(){return location.origin+location.pathname}  /* 261119 언어별 주소 — 주소에 언어가 들어 있음 */
-document.addEventListener('click',function(e){var b=e.target.closest('.acts [data-act]');if(!b)return;e.preventDefault();var a=b.closest('.acts'),t=b.getAttribute('data-act');
- if(t==='like'){if(done)return;done=true;each(function(x){x.querySelector('.like').classList.add('on')});try{localStorage.setItem('sen-like-'+id,'1')}catch(x){}
-  show((parseInt(a.querySelector('.like b').textContent,10)||0)+1);fetch(NS+'hit/'+K).then(function(r){return r.json()}).then(function(j){show(j.value)}).catch(function(){});return}
+function first(s){var x=document.querySelector(s);return x?(x.firstChild&&x.firstChild.nodeValue||x.textContent).trim():''}  /* 그 칸의 첫 글자 덩어리(뒤에 붙은 배지·링크 빼고) */
+var RK=[id.length>64?'r1-'+num:id,'r2-'+num,'r3-'+num],RS=['sen-like-'+id,'sen-r2-'+id,'sen-r3-'+id],EV=['react_help','react_region','react_more'];
+[].forEach.call(document.querySelectorAll('.reacts button,.acts .like'),function(b){var i=(b.getAttribute('data-r')||1)-1,  /* .acts .like = 나만의뉴스 쪽 옛 공감 */
+ n=b.querySelector('b'),K='citizenenergynews/'+RK[i],done=false;
+ try{done=localStorage.getItem(RS[i])==='1'}catch(x){}
+ function show(v){if(typeof v==='number')n.textContent=v}
+ if(done)b.classList.add('on');
+ fetch(NS+'get/'+K).then(function(r){return r.json()}).then(function(j){show(j.value||0)}).catch(function(){});
+ b.addEventListener('click',function(){if(done)return;done=true;b.classList.add('on');try{localStorage.setItem(RS[i],'1')}catch(x){}
+  show((parseInt(n.textContent,10)||0)+1);fetch(NS+'hit/'+K).then(function(r){return r.json()}).then(function(j){show(j.value)}).catch(function(){});
+  if(b.closest('.reacts'))gtag('event',EV[i])})});
+/* 듣기: 브라우저 읽어 주기(speechSynthesis, 비용 없음). 제목·부제·본문을 문장 단위로 잘라 차례로 읽는다 — 크롬은 긴 글을 한 번에 주면 15초쯤에서 끊긴다 */
+var SP=window.speechSynthesis,lb=a.querySelector('[data-act=listen]'),q=[],cur=null;
+function cut(t){var out=[],s=0,i,j,c;  /* 마침표 뒤가 빈칸·끝일 때만 끊는다(997.1kW·주소의 점은 안 끊음) */
+ for(i=0;i<t.length;i++){c=t.charAt(i);if('.!?。！？'.indexOf(c)<0)continue;
+  j=i;while(j+1<t.length&&'"\u201d\u2019)]」』'.indexOf(t.charAt(j+1))>=0)j++;
+  if('。！？'.indexOf(c)>=0||j+1>=t.length||/\s/.test(t.charAt(j+1))){out.push(t.slice(s,j+1));s=j+1;i=j}}
+ if(s<t.length)out.push(t.slice(s));
+ return out.reduce(function(r,x){if(x.length<=200)return r.concat(x);  /* 긴 문장(영어판)은 쉼표+빈칸에서 한 번 더 나눔 */
+  var w=x.split(', '),b='';w.forEach(function(y,k){y=k<w.length-1?y+', ':y;if(b&&(b+y).length>200){r.push(b);b=y}else b+=y});r.push(b);return r},[])}
+function script(){var out=[first('.story-title')],els=document.querySelectorAll('.story-body p,.story-body h2'),i,el;
+ for(i=0;i<els.length;i++){el=els[i];if(el.closest('.aisum,.tbl,figure')||/origin|ainote|fix|read-note|caption/.test(el.className))continue;out=out.concat(cut(el.textContent.trim()))}
+ return out.filter(function(x){return x.trim()})}
+function label(on){lb.textContent=lb.getAttribute(on?'data-on':'data-off');lb.classList.toggle('on',on)}
+function stop(){q=[];cur=null;SP.cancel();label(false)}
+function next(){var t=q.shift();if(!t){cur=null;label(false);return}
+ cur=new SpeechSynthesisUtterance(t);cur.lang=document.documentElement.lang;
+ cur.onend=function(e){if(e.target===cur)next()};cur.onerror=function(e){if(e.target===cur)stop()};SP.speak(cur)}
+if(lb&&SP&&window.SpeechSynthesisUtterance){
+ var chk=function(){var v=SP.getVoices(),c=document.documentElement.lang.slice(0,2);  /* 목소리 목록이 왔는데 이 언어가 없을 때만 단추를 숨김 */
+  lb.hidden=v.length>0&&!v.some(function(x){return x.lang.toLowerCase().indexOf(c)===0})};
+ chk();if(SP.addEventListener)SP.addEventListener('voiceschanged',chk);
+ window.addEventListener('pagehide',function(){SP.cancel()})}
+/* 요약 카드: 핵심 요약 3문장을 1080×1350 그림으로 그 자리에서 그린다(사이트에 그림 파일을 두지 않음) — 공유·저장 */
+function wrap(g,t,w,cjk){var u=cjk?t.split(''):t.split(' '),out=[],ln='',i,x;
+ for(i=0;i<u.length;i++){x=ln&&!cjk?ln+' '+u[i]:ln+u[i];
+  if(ln&&g.measureText(x).width>w&&'、。，．！？）」』”’'.indexOf(u[i])<0){out.push(ln);ln=u[i]}else ln=x}
+ if(ln)out.push(ln);return out}
+function draw(){var W=1080,H=1350,P=84,c=document.createElement('canvas'),g=c.getContext('2d'),L=lang(),cjk=L==='JA'||L==='ZH';
+ var title=first('.story-title'),serif=getComputedStyle(document.querySelector('.story-title')).fontFamily,sans=getComputedStyle(document.body).fontFamily;
+ var sums=[].map.call(document.querySelectorAll('.aisum li'),function(x){return x.textContent}),S=[[66,40],[60,38],[54,36],[50,33],[46,30],[42,28],[38,26]],k,tl,sl,h,y;
+ c.width=W;c.height=H;g.textBaseline='top';
+ for(k=0;k<S.length;k++){g.font='900 '+S[k][0]+'px '+serif;tl=wrap(g,title,W-2*P,cjk);g.font='500 '+S[k][1]+'px '+sans;sl=sums.map(function(s){return wrap(g,s,W-2*P-44,cjk)});
+  h=tl.length*S[k][0]*1.3+105+sl.reduce(function(n,x){return n+x.length*S[k][1]*1.5+20},0);if(h<=846||k===S.length-1)break}
+ var F=S[k][0],B=S[k][1];
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#0b6b3a';g.fillRect(0,0,W,168);g.fillRect(0,H-14,W,14);
+ g.fillStyle='#fff';g.font='900 56px '+serif;g.fillText(first('.mast-name'),P,58);
+ g.font='500 28px '+sans;g.textAlign='right';g.fillText(first('.story-meta time'),W-P,76);g.textAlign='left';
+ g.fillStyle='#0b6b3a';g.font='700 32px '+sans;g.fillText(first('.story .kick'),P,220);
+ y=282;g.fillStyle='#141414';g.font='900 '+F+'px '+serif;tl.forEach(function(x){g.fillText(x,P,y);y+=F*1.3});
+ y+=26;g.fillStyle='#0b6b3a';g.fillRect(P,y,W-2*P,3);y+=25;g.font='700 30px '+sans;g.fillText(first('.aisum-h'),P,y);y+=54;
+ sl.forEach(function(ls){g.fillStyle='#0b6b3a';g.beginPath();g.arc(P+10,y+B*.72,7,0,7);g.fill();
+  g.fillStyle='#141414';g.font='500 '+B+'px '+sans;ls.forEach(function(x){g.fillText(x,P+44,y);y+=B*1.5});y+=20});
+ g.fillStyle='#d9d9d9';g.fillRect(P,1150,W-2*P,2);
+ g.fillStyle='#777';g.font='400 23px '+sans;wrap(g,first('.ainote'),W-2*P,cjk).slice(0,3).forEach(function(x,i){g.fillText(x,P,1168+i*33)});
+ g.fillStyle='#0b6b3a';g.font='700 30px '+sans;g.fillText('citizenenergynews.com',P,1278);
+ return c}
+function card(){var t=document.querySelector('.story').textContent,ff=function(x){return document.fonts&&document.fonts.load?document.fonts.load(x,t):0};
+ var serif=getComputedStyle(document.querySelector('.story-title')).fontFamily,sans=getComputedStyle(document.body).fontFamily,CL={KO:['저장','닫기'],JA:['保存','閉じる'],ZH:['保存','关闭'],EN:['Save','Close']}[lang()];
+ Promise.all([ff('900 60px '+serif),ff('700 30px '+sans),ff('500 30px '+sans),ff('400 30px '+sans)]).catch(function(){}).then(function(){draw().toBlob(function(b){
+  var u=URL.createObjectURL(b),fn='citizenenergynews-'+num+'.png',f=new File([b],fn,{type:'image/png'}),d=document.createElement('div');d.className='cardview';
+  d.innerHTML='<div><img alt=""><p><button type="button" data-c="share" hidden></button><a></a><button type="button" data-c="close"></button></p></div>';
+  var s=d.querySelector('[data-c=share]'),dl=d.querySelector('a');d.querySelector('img').src=u;
+  s.textContent=a.querySelector('[data-act=copy]').textContent;dl.textContent=CL[0];dl.href=u;dl.download=fn;d.querySelector('[data-c=close]').textContent=CL[1];
+  if(navigator.canShare&&navigator.canShare({files:[f]})){s.hidden=false;s.addEventListener('click',function(){navigator.share({files:[f],title:document.title,text:document.title+' '+url()}).catch(function(){})})}
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-c=close]')){d.remove();URL.revokeObjectURL(u)}});
+  document.body.appendChild(d)},'image/png')})}
+var MSG={KO:'URL이 복사되었습니다.',JA:'URLをコピーしました。',ZH:'网址已复制。',EN:'URL copied.'};
+document.addEventListener('click',function(e){var b=e.target.closest('.acts [data-act]');if(!b)return;var t=b.getAttribute('data-act');
+ if(t==='listen'){if(cur){stop();return}q=script();label(true);if(SP.speaking||SP.pending)SP.cancel();next();return}
+ if(t==='card'){card();return}
  if(t==='copy'){var ts=a.querySelector('.toast'),ok=function(){ts.textContent=MSG[lang()];setTimeout(function(){ts.textContent=''},2500)};
   if(navigator.clipboard)navigator.clipboard.writeText(url()).then(ok,function(){prompt('URL',url())});else prompt('URL',url())}});
 })();
+// 시도별 기사 쪽(sido/): 단추로 한 시도만 보임, 주소 끝 #busan 으로도 (261223)
+(function(){var box=document.querySelector('.sido');if(!box)return;
+function pick(s){var bs=box.querySelectorAll('.sidos button'),it=box.querySelectorAll('.item'),ok=false,i;
+ for(i=0;i<bs.length;i++)if(bs[i].getAttribute('data-s')===s)ok=true;
+ if(!ok)s='';
+ for(i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-s')===s);
+ for(i=0;i<it.length;i++)it[i].hidden=!!s&&(' '+it[i].getAttribute('data-sido')+' ').indexOf(' '+s+' ')<0}
+box.addEventListener('click',function(e){var b=e.target.closest('.sidos button');if(!b)return;var s=b.getAttribute('data-s');history.replaceState(null,'',s?'#'+s:location.pathname);pick(s)});
+window.addEventListener('hashchange',function(){pick(location.hash.slice(1))});
+pick(location.hash.slice(1))})();
 
 /* 261029 첫화면: 왼쪽 큰기사 옆 빈칸에 사진 기사 하나 더 */
 (function(){
