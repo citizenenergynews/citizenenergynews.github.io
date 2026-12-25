@@ -316,7 +316,10 @@ pick(location.hash.slice(1))})();
   // 칸 목록 전체/국내/해외 버튼 (261112 사용자)
   document.addEventListener('click',function(e){var b=e.target.closest('.rgn button');if(!b)return;
     var box=b.closest('.list');box.setAttribute('data-show',b.getAttribute('data-r'));
-    box.querySelectorAll('.rgn button').forEach(function(x){x.classList.toggle('on',x===b)})});
+    box.querySelectorAll('.rgn button').forEach(function(x){x.classList.toggle('on',x===b)});
+    if(box.querySelector('.old-box'))history.replaceState(null,'',b.getAttribute('data-r')==='old'?'#old':location.pathname)});
+  // 261225 옛이야기: 주소 끝 #old 로 들어오면 그 단추를 누른 상태로
+  if(location.hash==='#old'){var ob=document.querySelector('.rgn button[data-r=old]');if(ob)ob.click()}
 })();
 /* 261116 사용자: 모바일 위 띠 고객센터 뒤 '앱 설치' → 휴대폰 홈 화면에 신문 아이콘 */
 (function(){

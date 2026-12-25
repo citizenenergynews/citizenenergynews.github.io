@@ -317,6 +317,9 @@ main img{filter:brightness(1.08) saturate(1.12) contrast(1.02)}
 .rgn button{font:inherit;font-size:14px;padding:5px 14px;border:1px solid var(--line);background:none;color:var(--ink3);cursor:pointer;border-radius:16px}
 .rgn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
 .list[data-show=in] .item.ab,.list[data-show=ab] .item:not(.ab){display:none}
+/* 261225 우리 동네 옛이야기: 단추를 눌렀을 때만 보임 */
+.old-box{display:none}.list[data-show=old] .old-box{display:block}.list[data-show=old] .item:not(.old),.list[data-show=old] .list-links{display:none}
+@media (max-width:400px){.rgn button{padding:5px 11px}}
 .topbar .appinst{display:none}
 .topbar button.adlink{background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer}
 .btn404{font:inherit;border:1px solid var(--accent);background:none;color:var(--accent);padding:6px 14px;border-radius:4px;cursor:pointer;margin-right:12px}
