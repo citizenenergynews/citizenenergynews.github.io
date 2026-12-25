@@ -10,7 +10,8 @@ function set(l){L=l;document.documentElement.setAttribute('data-l',l);document.d
  var g=document.getElementById('tagline');if(g)g.textContent=TAG[l];var f=document.getElementById('foot-txt');if(f)f.textContent=FOOT[l];
  var bs=document.querySelectorAll('#langs [data-l]');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-l')===l);
  var tt=document.querySelector('[data-title-'+l.toLowerCase()+']');if(tt)document.title=tt.getAttribute('data-title-'+l.toLowerCase());}
-document.addEventListener('click',function(e){var b=e.target.closest('#langs button');if(b)set(b.getAttribute('data-l'))});
+document.addEventListener('click',function(e){var b=e.target.closest('#langs button'),l=b&&b.getAttribute('data-l');if(!l)return;
+ if('ZH'.indexOf(l)>=0)location.href='/'+l.toLowerCase()+'/';else set(l)});  /* 261225 쉬는 언어판은 '준비 중' 쪽으로 */
 set(L);
 })();
 
