@@ -26,7 +26,7 @@ function lang(){return document.documentElement.getAttribute('data-l')||'KO'}
 function url(){return location.origin+location.pathname}  /* 261119 언어별 주소 — 주소에 언어가 들어 있음 */
 function first(s){var x=document.querySelector(s);return x?(x.firstChild&&x.firstChild.nodeValue||x.textContent).trim():''}  /* 그 칸의 첫 글자 덩어리(뒤에 붙은 배지·링크 빼고) */
 var RK=[id.length>64?'r1-'+num:id,'r2-'+num,'r3-'+num],RS=['sen-like-'+id,'sen-r2-'+id,'sen-r3-'+id],EV=['react_help','react_region','react_more'];
-[].forEach.call(document.querySelectorAll('.reacts button,.acts .like'),function(b){var i=(b.getAttribute('data-r')||1)-1,  /* .acts .like = 나만의뉴스 쪽 옛 공감 */
+[].forEach.call(document.querySelectorAll('.reacts button'),function(b){var i=(b.getAttribute('data-r')||1)-1,
  n=b.querySelector('b'),K='citizenenergynews/'+RK[i],done=false;
  try{done=localStorage.getItem(RS[i])==='1'}catch(x){}
  function show(v){if(typeof v==='number')n.textContent=v}

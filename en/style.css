@@ -225,8 +225,6 @@ html[lang=ja] .story-title,html[lang=ja] .mast h1{font-family:'Noto Serif JP',va
 .story-meta .acts{margin-left:auto;display:inline-flex;align-items:center;gap:12px;border:0;padding:0;margin-top:0;margin-bottom:0}
 .acts button{display:inline;font:inherit;font-size:14px;line-height:inherit;border:0;background:none;color:var(--ink3);padding:0;cursor:pointer}
 .acts button:hover{color:var(--accent)}
-.acts .like.on{color:var(--accent)}
-.acts .like .h{margin-right:3px}
 .acts .toast{font-size:14px;color:var(--accent);white-space:nowrap}
 .story-meta .byline{margin-left:6px}
 .badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--ink3);margin-left:6px;font-weight:400}
