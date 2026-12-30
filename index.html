@@ -80,9 +80,9 @@ var s=document.querySelector('.apply-strip');if(s){var k=s.querySelectorAll('li'
 .bfx .t{display:block;font-size:13px;line-height:1.5;color:var(--ink3)}
 .bfx iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 </style>
-<div class="bfx"><button type="button"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M18 14v18l15-9z"/></svg><span><b>뉴스 브리핑 듣기</b><span class="one">햇빛소득마을 첫해 목표 넘고 전력망 접속도 앞당긴다</span><span class="t">12월 30일 수요일 · 13분 46초 · AI 목소리</span></span></button><div></div></div>
+<div class="bfx"><button type="button"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M18 14v18l15-9z"/></svg><span><b>뉴스 브리핑 듣기</b><span class="one">가정용 인상 계획 없고, 햇빛마을 첫 상호금융 대출</span><span class="t">12월 31일 목요일 · 12분 28초 · AI 목소리</span></span></button><div></div></div>
 <script>
-(function(){var x=document.querySelector('.bfx'),p=x.lastElementChild,v='Hguay38MEJ4';
+(function(){var x=document.querySelector('.bfx'),p=x.lastElementChild,v='-V18Ai04txs';
 fetch('/briefing/latest.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){if(p.firstChild)return;
  v=d.v;x.querySelector('.one').textContent=d.one;x.querySelector('.t').textContent=d.t});
 x.firstElementChild.onclick=function(){var on=!p.firstChild;p.textContent='';x.querySelector('path').setAttribute('d',on?'M16 16h14v14H16z':'M18 14v18l15-9z');if(!on)return;
