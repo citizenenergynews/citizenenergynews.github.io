@@ -80,9 +80,9 @@ var s=document.querySelector('.apply-strip');if(s){var k=s.querySelectorAll('li'
 .bfx .t{display:block;font-size:13px;line-height:1.5;color:var(--ink3)}
 .bfx iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 </style>
-<div class="bfx"><button type="button"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M18 14v18l15-9z"/></svg><span><b>뉴스 브리핑 듣기</b><span class="one">햇빛소득마을 829곳, 추자 해상풍력 재공모</span><span class="t">1월 1일 금요일 · 9분 31초 · AI 목소리</span></span></button><div></div></div>
+<div class="bfx"><button type="button"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M18 14v18l15-9z"/></svg><span><b>뉴스 브리핑 듣기</b><span class="one">역대 최대 해상풍력 착공 예고, 새해 첫날 정전</span><span class="t">1월 2일 토요일 · 12분 49초 · AI 목소리</span></span></button><div></div></div>
 <script>
-(function(){var x=document.querySelector('.bfx'),p=x.lastElementChild,v='-6tSAdd5W48';
+(function(){var x=document.querySelector('.bfx'),p=x.lastElementChild,v='U3_cTFP37nU';
 fetch('/briefing/latest.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){if(p.firstChild)return;
  v=d.v;x.querySelector('.one').textContent=d.one;x.querySelector('.t').textContent=d.t});
 x.firstElementChild.onclick=function(){var on=!p.firstChild;p.textContent='';x.querySelector('path').setAttribute('d',on?'M16 16h14v14H16z':'M18 14v18l15-9z');if(!on)return;
